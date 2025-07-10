@@ -1,0 +1,309 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* AHSat Custom CSS Variables */
+:root {
+  --ahsat-cyan: #00BFFF;
+  --ahsat-black: #000000;
+  --ahsat-white: #FFFFFF;
+  --ahsat-dark-gray: #1a1a1a;
+  --ahsat-medium-gray: #666666;
+  --ahsat-light-gray: #f5f5f5;
+  --ahsat-success: #00CC66;
+  --ahsat-warning: #FFB366;
+  --ahsat-error: #FF6B6B;
+}
+
+/* Typography */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  letter-spacing: -0.01em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* AHSat Animations */
+@keyframes satellite-waves {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+@keyframes satellite-orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes data-flow {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes radar-scan {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 191, 255, 0.6);
+  }
+}
+
+@keyframes float-particles {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* AHSat Button Styles */
+.btn-ahsat-primary {
+  @apply bg-cyan-500 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-black text-white font-semibold px-6 py-3 rounded-lg transition-all duration-300 transform hover:scale-105;
+  box-shadow: 0 4px 15px rgba(0, 191, 255, 0.3);
+}
+
+.btn-ahsat-primary:hover {
+  animation: pulse-glow 2s infinite;
+}
+
+.btn-ahsat-secondary {
+  @apply border-2 border-cyan-500 text-cyan-500 hover:bg-cyan-500 hover:text-white font-semibold px-6 py-3 rounded-lg transition-all duration-300 transform hover:scale-105;
+}
+
+/* AHSat Card Styles */
+.card-ahsat {
+  @apply bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2;
+  border: 1px solid rgba(0, 191, 255, 0.1);
+}
+
+.card-ahsat:hover {
+  box-shadow: 0 20px 40px rgba(0, 191, 255, 0.15);
+}
+
+/* Satellite Wave Animation */
+.satellite-waves {
+  position: relative;
+  overflow: hidden;
+}
+
+.satellite-waves::before,
+.satellite-waves::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  border: 2px solid var(--ahsat-cyan);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: satellite-waves 3s infinite;
+}
+
+.satellite-waves::after {
+  animation-delay: 1.5s;
+}
+
+/* Grid Connection Animation */
+.grid-connections {
+  position: relative;
+  background: radial-gradient(circle at 20% 50%, rgba(0, 191, 255, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(0, 191, 255, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 40% 80%, rgba(0, 191, 255, 0.1) 0%, transparent 50%);
+}
+
+/* Data Flow Lines */
+.data-flow {
+  position: relative;
+  overflow: hidden;
+}
+
+.data-flow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--ahsat-cyan), transparent);
+  animation: data-flow 2s infinite;
+}
+
+/* Orbital Animation */
+.orbital-animation {
+  position: relative;
+}
+
+.orbital-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(0, 191, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: satellite-orbit 10s linear infinite;
+}
+
+/* Radar Scan */
+.radar-scan {
+  position: relative;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 191, 255, 0.1) 0%, transparent 70%);
+}
+
+.radar-scan::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 50%;
+  background: linear-gradient(to bottom, var(--ahsat-cyan), transparent);
+  transform-origin: bottom;
+  transform: translate(-50%, -100%);
+  animation: radar-scan 3s linear infinite;
+}
+
+/* Floating Particles */
+.floating-particles {
+  position: relative;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--ahsat-cyan);
+  border-radius: 50%;
+  animation: float-particles 4s ease-in-out infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .satellite-waves::before,
+  .satellite-waves::after {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Loading States */
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(0, 191, 255, 0.3);
+  border-top: 3px solid var(--ahsat-cyan);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Toast Notifications */
+.toast {
+  @apply fixed top-4 right-4 bg-white border-l-4 border-cyan-500 rounded-lg shadow-lg p-4 z-50;
+  animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Form Enhancements */
+.form-input {
+  @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-200;
+}
+
+.form-input:focus {
+  box-shadow: 0 0 0 3px rgba(0, 191, 255, 0.1);
+}
+
+/* Progress Bar */
+.progress-bar {
+  @apply w-full bg-gray-200 rounded-full h-2;
+}
+
+.progress-fill {
+  @apply bg-gradient-to-r from-cyan-500 to-blue-600 h-2 rounded-full transition-all duration-300;
+}
+
+/* Skeleton Loading */
+.skeleton {
+  @apply bg-gray-200 rounded animate-pulse;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ahsat-cyan);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0099cc;
+}
