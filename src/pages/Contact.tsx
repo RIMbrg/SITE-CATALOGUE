@@ -1,13 +1,7 @@
 import React, { useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Send } from 'lucide-react';
-import { Language } from '../types';
-import { t } from '../utils/i18n';
 
-interface ContactProps {
-  language: Language;
-}
-
-const Contact: React.FC<ContactProps> = ({ language }) => {
+const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -36,11 +30,9 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-3xl font-bold text-gray-900 mb-4">{t('contact', language)}</h1>
+          <h1 className="text-3xl font-bold text-gray-900 mb-4">Contact</h1>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            {language === 'fr' 
-              ? 'Contactez-nous pour discuter de vos projets. Notre équipe d\'experts est à votre écoute.'
-              : 'اتصل بنا لمناقشة مشاريعك. فريق خبرائنا في خدمتك.'}
+            Contactez-nous pour discuter de vos projets. Notre équipe d'experts est à votre écoute.
           </p>
         </div>
 
@@ -49,7 +41,7 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
           <div className="space-y-8">
             <div className="bg-white rounded-lg shadow-sm p-6">
               <h2 className="text-xl font-semibold text-gray-900 mb-6">
-                {language === 'fr' ? 'Nos coordonnées' : 'معلومات الاتصال'}
+                Nos coordonnées
               </h2>
               
               <div className="space-y-4">
@@ -57,7 +49,7 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
                   <MapPin className="w-5 h-5 text-blue-600 mt-1" />
                   <div>
                     <h3 className="font-medium text-gray-900">
-                      {language === 'fr' ? 'Adresse' : 'العنوان'}
+                      Adresse
                     </h3>
                     <p className="text-gray-600">
                       123 Avenue des Champs-Élysées<br />
@@ -70,7 +62,7 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
                   <Phone className="w-5 h-5 text-blue-600 mt-1" />
                   <div>
                     <h3 className="font-medium text-gray-900">
-                      {language === 'fr' ? 'Téléphone' : 'الهاتف'}
+                      Téléphone
                     </h3>
                     <p className="text-gray-600">+33 1 23 45 67 89</p>
                     <p className="text-gray-600">+33 1 23 45 67 90</p>
@@ -81,7 +73,7 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
                   <Mail className="w-5 h-5 text-blue-600 mt-1" />
                   <div>
                     <h3 className="font-medium text-gray-900">
-                      {language === 'fr' ? 'Email' : 'البريد الإلكتروني'}
+                      Email
                     </h3>
                     <p className="text-gray-600">contact@techsecure-pro.com</p>
                     <p className="text-gray-600">support@techsecure-pro.com</p>
@@ -94,13 +86,22 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
                   <Clock className="w-5 h-5 text-blue-600 mt-1" />
                   <div>
                     <h3 className="font-medium text-gray-900">
-                      {language === 'fr' ? 'Horaires d\'ouverture' : 'ساعات العمل'}
+                      Horaires d'ouverture
                     </h3>
                     <p className="text-gray-600">
-                      {language === 'fr' ? 'Lundi - Vendredi: 8h00 - 18h00' : 'الاثنين - الجمعة: 8:00 - 18:00'}
+                      Lundi - Vendredi: 8h00 - 18h00
                     </p>
                     <p className="text-gray-600">
-                      {language === 'fr' ? 'Samedi: 9h00 - 12h00' : 'السبت: 9:00 - 12:00'}
+                      Samedi: 9h00 - 12h00
+                    </p>
+                    <p className="text-gray-600">
+                      Dimanche: Fermé
+                    </p>
+                    <p className="text-gray-600 mt-2">
+                      <strong>Été (Juillet-Août):</strong>
+                    </p>
+                    <p className="text-gray-600">
+                      Lundi - Vendredi: 8h00 - 17h00
                     </p>
                   </div>
                 </div>
@@ -110,16 +111,16 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
             {/* Map */}
             <div className="bg-white rounded-lg shadow-sm p-6">
               <h2 className="text-xl font-semibold text-gray-900 mb-4">
-                {language === 'fr' ? 'Localisation' : 'الموقع'}
+                Localisation
               </h2>
               <div className="bg-gray-200 h-64 rounded-lg flex items-center justify-center">
                 <div className="text-center">
                   <MapPin className="w-12 h-12 text-gray-400 mx-auto mb-2" />
                   <p className="text-gray-500">
-                    {language === 'fr' ? 'Carte interactive' : 'خريطة تفاعلية'}
+                    Carte interactive
                   </p>
                   <p className="text-sm text-gray-400">
-                    {language === 'fr' ? 'Paris, France' : 'باريس، فرنسا'}
+                    Paris, France
                   </p>
                 </div>
               </div>
@@ -128,7 +129,7 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
             {/* Additional Offices */}
             <div className="bg-white rounded-lg shadow-sm p-6">
               <h2 className="text-xl font-semibold text-gray-900 mb-4">
-                {language === 'fr' ? 'Autres bureaux' : 'مكاتب أخرى'}
+                Autres bureaux
               </h2>
               
               <div className="space-y-4">
@@ -150,14 +151,14 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
           {/* Contact Form */}
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-xl font-semibold text-gray-900 mb-6">
-              {language === 'fr' ? 'Envoyez-nous un message' : 'أرسل لنا رسالة'}
+              Envoyez-nous un message
             </h2>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    {language === 'fr' ? 'Nom complet *' : 'الاسم الكامل *'}
+                    Nom complet *
                   </label>
                   <input
                     type="text"
@@ -171,7 +172,7 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    {language === 'fr' ? 'Email *' : 'البريد الإلكتروني *'}
+                    Email *
                   </label>
                   <input
                     type="email"
@@ -187,7 +188,7 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    {language === 'fr' ? 'Téléphone' : 'الهاتف'}
+                    Téléphone
                   </label>
                   <input
                     type="tel"
@@ -200,7 +201,7 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    {language === 'fr' ? 'Sujet *' : 'الموضوع *'}
+                    Sujet *
                   </label>
                   <select
                     name="subject"
@@ -210,19 +211,19 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   >
                     <option value="">
-                      {language === 'fr' ? 'Sélectionnez un sujet' : 'اختر موضوعًا'}
+                      Sélectionnez un sujet
                     </option>
                     <option value="info">
-                      {language === 'fr' ? 'Demande d\'information' : 'طلب معلومات'}
+                      Demande d'information
                     </option>
                     <option value="quote">
-                      {language === 'fr' ? 'Demande de devis' : 'طلب عرض سعر'}
+                      Demande de devis
                     </option>
                     <option value="support">
-                      {language === 'fr' ? 'Support technique' : 'الدعم التقني'}
+                      Support technique
                     </option>
                     <option value="partnership">
-                      {language === 'fr' ? 'Partenariat' : 'شراكة'}
+                      Partenariat
                     </option>
                   </select>
                 </div>
@@ -230,7 +231,7 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  {language === 'fr' ? 'Message *' : 'الرسالة *'}
+                  Message *
                 </label>
                 <textarea
                   name="message"
@@ -238,10 +239,7 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
                   rows={6}
                   value={formData.message}
                   onChange={handleInputChange}
-                  placeholder={language === 'fr' 
-                    ? 'Décrivez votre projet ou votre demande...'
-                    : 'صف مشروعك أو طلبك...'
-                  }
+                  placeholder="Décrivez votre projet ou votre demande..."
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
               </div>
@@ -258,8 +256,8 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
                 <Send className="w-5 h-5" />
                 <span>
                   {isSubmitted
-                    ? (language === 'fr' ? 'Message envoyé!' : 'تم إرسال الرسالة!')
-                    : (language === 'fr' ? 'Envoyer le message' : 'إرسال الرسالة')
+                    ? 'Message envoyé!'
+                    : 'Envoyer le message'
                   }
                 </span>
               </button>
@@ -268,12 +266,10 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
             {/* Emergency Contact */}
             <div className="mt-8 p-4 bg-red-50 rounded-lg">
               <h3 className="text-lg font-semibold text-red-900 mb-2">
-                {language === 'fr' ? 'Urgence?' : 'حالة طارئة؟'}
+                Urgence?
               </h3>
               <p className="text-red-800 mb-3">
-                {language === 'fr' 
-                  ? 'Pour les urgences techniques, contactez notre ligne d\'assistance 24h/24.'
-                  : 'للحالات الطارئة التقنية، اتصل بخط المساعدة على مدار 24 ساعة.'}
+                Pour les urgences techniques, contactez notre ligne d'assistance 24h/24.
               </p>
               <div className="flex items-center space-x-2">
                 <Phone className="w-4 h-4 text-red-600" />

@@ -1,27 +1,17 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Satellite, Menu, X } from 'lucide-react';
-import { Language } from '../types';
-import { t } from '../utils/i18n';
-import LanguageToggle from './LanguageToggle';
 
-interface HeaderProps {
-  language: Language;
-  onLanguageChange: (language: Language) => void;
-}
-
-const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) => {
+const Header: React.FC = () => {
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navigation = [
-    { name: t('home', language), href: '/' },
-    { name: t('catalog', language), href: '/catalog' },
-    { name: t('quote', language), href: '/quote' },
-    { name: t('about', language), href: '/about' },
-    { name: t('blog', language), href: '/blog' },
-    { name: t('clientSpace', language), href: '/client-space' },
-    { name: t('contact', language), href: '/contact' },
+    { name: 'Accueil', href: '/' },
+    { name: 'À propos', href: '/about' },
+    { name: 'Produits', href: '/products' },
+    { name: 'Actualités', href: '/news' },
+    { name: 'Contact', href: '/contact' },
   ];
 
   return (
@@ -63,9 +53,8 @@ const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) => {
             ))}
           </div>
 
-          {/* Language Toggle & Mobile Menu Button */}
+          {/* Mobile Menu Button */}
           <div className="flex items-center space-x-4">
-            <LanguageToggle language={language} onLanguageChange={onLanguageChange} />
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="lg:hidden p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 transition-all duration-200"
