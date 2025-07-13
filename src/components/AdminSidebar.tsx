@@ -24,11 +24,11 @@ const AdminSidebar: React.FC = () => {
   ];
 
   return (
-    <aside className="fixed inset-y-0 flex-wrap items-center justify-between block w-full p-0 my-4 overflow-y-auto antialiased transition-transform duration-200 -translate-x-full bg-white border-0 shadow-xl dark:shadow-none dark:bg-slate-850 max-w-64 ease-nav-brand z-990 xl:ml-6 rounded-2xl xl:left-0 xl:translate-x-0">
+    <aside className="fixed inset-y-0 flex-wrap items-center justify-between block w-full p-0 my-4 overflow-y-auto antialiased transition-transform duration-200 -translate-x-full bg-slate-900 border-0 shadow-xl dark:shadow-none dark:bg-slate-900 max-w-64 ease-nav-brand z-990 xl:ml-6 rounded-2xl xl:left-0 xl:translate-x-0">
       <div className="h-19">
         <NavLink 
           to="/admin" 
-          className="block px-8 py-6 m-0 text-sm whitespace-nowrap dark:text-white text-slate-700"
+          className="block px-8 py-6 m-0 text-sm whitespace-nowrap text-white"
         >
           <div className="flex items-center space-x-3">
             <div className="relative">
@@ -40,13 +40,13 @@ const AdminSidebar: React.FC = () => {
               <span className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-white bg-clip-text text-transparent">
                 AHSat
               </span>
-              <span className="text-xs text-gray-400 -mt-1">Administration</span>
+              <span className="text-xs text-cyan-200 -mt-1">Administration</span>
             </div>
           </div>
         </NavLink>
       </div>
 
-      <hr className="h-px mt-0 bg-transparent bg-gradient-to-r from-transparent via-black/40 to-transparent dark:bg-gradient-to-r dark:from-transparent dark:via-white dark:to-transparent" />
+      <hr className="h-px mt-0 bg-transparent bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
 
       <div className="items-center block w-auto max-h-screen overflow-auto h-sidenav grow basis-full">
         <ul className="flex flex-col pl-0 mb-0">
@@ -57,13 +57,13 @@ const AdminSidebar: React.FC = () => {
                 className={({ isActive }) => 
                   `py-2.7 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap rounded-lg px-4 font-semibold transition-colors ${
                     isActive 
-                      ? 'bg-blue-500/13 dark:text-white dark:opacity-80 text-slate-700' 
-                      : 'dark:text-white dark:opacity-80 text-slate-700'
+                      ? 'bg-cyan-700 text-white' 
+                      : 'text-cyan-100 hover:bg-slate-800 hover:text-white'
                   }`
                 }
               >
                 <div className="mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-center stroke-0 text-center xl:p-2.5">
-                  <item.icon className="relative top-0 text-sm leading-normal text-blue-500" />
+                  <item.icon className="relative top-0 text-sm leading-normal text-cyan-400" />
                 </div>
                 <span className="ml-1 duration-300 opacity-100 pointer-events-none ease">
                   {item.name}
@@ -75,10 +75,10 @@ const AdminSidebar: React.FC = () => {
           <li className="mt-0.5 w-full">
             <button
               onClick={handleLogout}
-              className="py-2.7 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap rounded-lg px-4 font-semibold transition-colors dark:text-white dark:opacity-80 text-slate-700 w-full text-left"
+              className="py-2.7 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap rounded-lg px-4 font-semibold transition-colors text-cyan-100 hover:bg-slate-800 hover:text-white w-full text-left"
             >
               <div className="mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-center stroke-0 text-center xl:p-2.5">
-                <LogOut className="relative top-0 text-sm leading-normal text-red-500" />
+                <LogOut className="relative top-0 text-sm leading-normal text-red-400" />
               </div>
               <span className="ml-1 duration-300 opacity-100 pointer-events-none ease">
                 Déconnexion

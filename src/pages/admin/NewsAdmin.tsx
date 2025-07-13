@@ -25,8 +25,8 @@ const NewsDetailModal: React.FC<{ article: any; onClose: () => void }> = ({ arti
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white rounded-xl p-6 max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-center mb-4">
-          <h3 className="text-xl font-bold">{article.title}</h3>
-          <button onClick={onClose} className="text-gray-500 hover:text-gray-700">
+          <h3 className="text-xl font-bold text-slate-900">{article.title}</h3>
+          <button onClick={onClose} className="text-slate-500 hover:text-slate-700">
             <X className="w-6 h-6" />
           </button>
         </div>
@@ -36,31 +36,31 @@ const NewsDetailModal: React.FC<{ article: any; onClose: () => void }> = ({ arti
             <img src={article.image} alt={article.title} className="w-full h-64 object-cover rounded-lg mb-4" />
             <div className="space-y-4">
               <div>
-                <h4 className="font-semibold text-lg mb-2">Extrait</h4>
-                <p className="text-gray-600">{article.excerpt}</p>
+                <h4 className="font-semibold text-lg mb-2 text-slate-900">Extrait</h4>
+                <p className="text-slate-800">{article.excerpt}</p>
               </div>
               
               <div>
-                <h4 className="font-semibold text-lg mb-2">Contenu</h4>
-                <p className="text-gray-700 leading-relaxed">{article.content}</p>
+                <h4 className="font-semibold text-lg mb-2 text-slate-900">Contenu</h4>
+                <p className="text-slate-800 leading-relaxed">{article.content}</p>
               </div>
             </div>
           </div>
           
           <div className="space-y-4">
             <div className="bg-gray-50 p-4 rounded-lg">
-              <h4 className="font-semibold mb-3">Informations</h4>
+              <h4 className="font-semibold mb-3 text-slate-900">Informations</h4>
               <div className="space-y-2">
                 <div className="flex items-center">
-                  <Calendar className="w-4 h-4 text-gray-500 mr-2" />
-                  <span className="text-sm text-gray-600">{article.date}</span>
+                  <Calendar className="w-4 h-4 text-slate-500 mr-2" />
+                  <span className="text-sm text-slate-800">{article.date}</span>
                 </div>
                 <div className="flex items-center">
-                  <User className="w-4 h-4 text-gray-500 mr-2" />
-                  <span className="text-sm text-gray-600">{article.author}</span>
+                  <User className="w-4 h-4 text-slate-500 mr-2" />
+                  <span className="text-sm text-slate-800">{article.author}</span>
                 </div>
                 <div className="flex items-center">
-                  <Tag className="w-4 h-4 text-gray-500 mr-2" />
+                  <Tag className="w-4 h-4 text-slate-500 mr-2" />
                   <span className="text-sm bg-blue-100 text-blue-800 px-2 py-1 rounded-full">
                     {article.category}
                   </span>
@@ -70,10 +70,10 @@ const NewsDetailModal: React.FC<{ article: any; onClose: () => void }> = ({ arti
             
             {article.tags && article.tags.length > 0 && (
               <div className="bg-gray-50 p-4 rounded-lg">
-                <h4 className="font-semibold mb-3">Tags</h4>
+                <h4 className="font-semibold mb-3 text-slate-900">Tags</h4>
                 <div className="flex flex-wrap gap-2">
                   {article.tags.map((tag: string, index: number) => (
-                    <span key={index} className="text-xs bg-gray-200 text-gray-700 px-2 py-1 rounded-full">
+                    <span key={index} className="text-xs bg-gray-200 text-slate-800 px-2 py-1 rounded-full">
                       {tag}
                     </span>
                   ))}
@@ -97,19 +97,19 @@ const DeleteConfirmModal: React.FC<{ article: any; onConfirm: () => void; onCanc
             <Trash2 className="w-6 h-6 text-red-600" />
           </div>
           <div>
-            <h3 className="text-xl font-bold">Confirmer la suppression</h3>
-            <p className="text-gray-600">Cette action est irréversible</p>
+            <h3 className="text-xl font-bold text-slate-900">Confirmer la suppression</h3>
+            <p className="text-slate-800">Cette action est irréversible</p>
           </div>
         </div>
         
-        <p className="mb-6 text-gray-700">
+        <p className="mb-6 text-slate-800">
           Êtes-vous sûr de vouloir supprimer l'actualité <strong>"{article.title}"</strong> ?
         </p>
         
         <div className="flex justify-end space-x-3">
           <button
             onClick={onCancel}
-            className="px-4 py-2 text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50"
+            className="px-4 py-2 text-slate-800 border border-gray-300 rounded-lg hover:bg-gray-50"
           >
             Annuler
           </button>
@@ -157,20 +157,20 @@ const EditNewsModal: React.FC<{ article: any; onSave: (data: any) => void; onClo
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white rounded-xl p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-center mb-4">
-          <h3 className="text-xl font-bold">Modifier l'actualité</h3>
-          <button onClick={onClose} className="text-gray-500 hover:text-gray-700">
+          <h3 className="text-xl font-bold text-slate-900">Modifier l'actualité</h3>
+          <button onClick={onClose} className="text-slate-500 hover:text-slate-700">
             <X className="w-6 h-6" />
           </button>
         </div>
         
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-white mb-2">
+            <label className="block text-sm font-medium text-slate-800 dark:text-white mb-2">
               Titre *
             </label>
             <input
               {...register('title')}
-              className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-gray-700 transition-all placeholder:text-gray-500 focus:border-blue-500 focus:outline-none focus:transition-shadow"
+              className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-slate-900 transition-all placeholder:text-slate-700 focus:border-blue-500 focus:outline-none focus:transition-shadow"
               placeholder="Titre de l'actualité"
             />
             {errors.title && (
@@ -179,13 +179,13 @@ const EditNewsModal: React.FC<{ article: any; onSave: (data: any) => void; onClo
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-white mb-2">
+            <label className="block text-sm font-medium text-slate-800 dark:text-white mb-2">
               Extrait *
             </label>
             <textarea
               {...register('excerpt')}
               rows={2}
-              className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-gray-700 transition-all placeholder:text-gray-500 focus:border-blue-500 focus:outline-none focus:transition-shadow"
+              className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-slate-900 transition-all placeholder:text-slate-700 focus:border-blue-500 focus:outline-none focus:transition-shadow"
               placeholder="Extrait de l'actualité"
             />
             {errors.excerpt && (
@@ -194,13 +194,13 @@ const EditNewsModal: React.FC<{ article: any; onSave: (data: any) => void; onClo
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-white mb-2">
+            <label className="block text-sm font-medium text-slate-800 dark:text-white mb-2">
               Contenu *
             </label>
             <textarea
               {...register('content')}
               rows={6}
-              className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-gray-700 transition-all placeholder:text-gray-500 focus:border-blue-500 focus:outline-none focus:transition-shadow"
+              className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-slate-900 transition-all placeholder:text-slate-700 focus:border-blue-500 focus:outline-none focus:transition-shadow"
               placeholder="Contenu complet de l'actualité"
             />
             {errors.content && (
@@ -210,12 +210,12 @@ const EditNewsModal: React.FC<{ article: any; onSave: (data: any) => void; onClo
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-white mb-2">
+              <label className="block text-sm font-medium text-slate-800 dark:text-white mb-2">
                 URL de l'image *
               </label>
               <input
                 {...register('image')}
-                className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-gray-700 transition-all placeholder:text-gray-500 focus:border-blue-500 focus:outline-none focus:transition-shadow"
+                className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-slate-900 transition-all placeholder:text-slate-700 focus:border-blue-500 focus:outline-none focus:transition-shadow"
                 placeholder="https://example.com/image.jpg"
               />
               {errors.image && (
@@ -224,12 +224,12 @@ const EditNewsModal: React.FC<{ article: any; onSave: (data: any) => void; onClo
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-white mb-2">
+              <label className="block text-sm font-medium text-slate-800 dark:text-white mb-2">
                 Auteur *
               </label>
               <input
                 {...register('author')}
-                className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-gray-700 transition-all placeholder:text-gray-500 focus:border-blue-500 focus:outline-none focus:transition-shadow"
+                className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-slate-900 transition-all placeholder:text-slate-700 focus:border-blue-500 focus:outline-none focus:transition-shadow"
                 placeholder="Nom de l'auteur"
               />
               {errors.author && (
@@ -240,12 +240,12 @@ const EditNewsModal: React.FC<{ article: any; onSave: (data: any) => void; onClo
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-white mb-2">
+              <label className="block text-sm font-medium text-slate-800 dark:text-white mb-2">
                 Catégorie *
               </label>
               <select
                 {...register('category')}
-                className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-gray-700 transition-all focus:border-blue-500 focus:outline-none focus:transition-shadow"
+                className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-slate-900 transition-all focus:border-blue-500 focus:outline-none focus:transition-shadow"
               >
                 <option value="lancement">Lancement</option>
                 <option value="evenement">Événement</option>
@@ -257,12 +257,12 @@ const EditNewsModal: React.FC<{ article: any; onSave: (data: any) => void; onClo
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-white mb-2">
+              <label className="block text-sm font-medium text-slate-800 dark:text-white mb-2">
                 Tags (séparés par des virgules)
               </label>
               <input
                 {...register('tags')}
-                className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-gray-700 transition-all placeholder:text-gray-500 focus:border-blue-500 focus:outline-none focus:transition-shadow"
+                className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-slate-900 transition-all placeholder:text-slate-700 focus:border-blue-500 focus:outline-none focus:transition-shadow"
                 placeholder="Tag1, Tag2, Tag3"
               />
             </div>
@@ -272,12 +272,13 @@ const EditNewsModal: React.FC<{ article: any; onSave: (data: any) => void; onClo
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50"
+              className="px-4 py-2 text-slate-800 border border-gray-300 rounded-lg hover:bg-gray-50"
             >
               Annuler
             </button>
             <button
               type="submit"
+              disabled={isLoading}
               className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
             >
               Sauvegarder
@@ -379,16 +380,16 @@ const NewsAdmin: React.FC = () => {
   const categories = ['lancement', 'evenement', 'partenariat'];
 
   return (
-    <div className="min-h-screen bg-gray-100 text-gray-900">
+    <div className="min-h-screen bg-slate-800 text-white">
       <div className="flex">
         {/* Sidebar */}
-        <aside className="w-64 h-screen bg-white shadow-xl">
+        <aside className="w-64 h-screen bg-slate-900 shadow-xl">
           <AdminSidebar />
         </aside>
         {/* Main Content */}
         <main className="flex-1 p-6">
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-3xl font-semibold">Gestion des Actualités</h2>
+            <h2 className="text-3xl font-semibold text-slate-900">Gestion des Actualités</h2>
             <button
               onClick={() => setShowForm(true)}
               disabled={isLoading}
@@ -447,8 +448,8 @@ const NewsAdmin: React.FC = () => {
                   <Calendar className="w-6 h-6 text-blue-600" />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm text-gray-600">Total Actualités</p>
-                  <p className="text-2xl font-bold">{stats.totalNews}</p>
+                  <p className="text-sm text-slate-800">Total Actualités</p>
+                  <p className="text-2xl font-bold text-slate-900">{stats.totalNews}</p>
                 </div>
               </div>
             </div>
@@ -458,8 +459,8 @@ const NewsAdmin: React.FC = () => {
                   <Tag className="w-6 h-6 text-green-600" />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm text-gray-600">Catégories</p>
-                  <p className="text-2xl font-bold">{Object.keys(stats.categories).length}</p>
+                  <p className="text-sm text-slate-800">Catégories</p>
+                  <p className="text-2xl font-bold text-slate-900">{Object.keys(stats.categories).length}</p>
                 </div>
               </div>
             </div>
@@ -469,8 +470,8 @@ const NewsAdmin: React.FC = () => {
                   <Filter className="w-6 h-6 text-yellow-600" />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm text-gray-600">Filtrées</p>
-                  <p className="text-2xl font-bold">{filteredNews.length}</p>
+                  <p className="text-sm text-slate-800">Filtrées</p>
+                  <p className="text-2xl font-bold text-slate-900">{filteredNews.length}</p>
                 </div>
               </div>
             </div>
@@ -503,12 +504,12 @@ const NewsAdmin: React.FC = () => {
                   <div className="p-6 border-b-0 border-solid">
                     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                       <div>
-                        <label className="block text-sm font-medium text-slate-700 dark:text-white mb-2">
+                        <label className="block text-sm font-medium text-slate-800 dark:text-white mb-2">
                           Titre *
                         </label>
                         <input
                           {...register('title')}
-                          className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-gray-700 transition-all placeholder:text-gray-500 focus:border-blue-500 focus:outline-none focus:transition-shadow"
+                          className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-slate-900 transition-all placeholder:text-slate-700 focus:border-blue-500 focus:outline-none focus:transition-shadow"
                           placeholder="Titre de l'actualité"
                         />
                         {errors.title && (
@@ -517,13 +518,13 @@ const NewsAdmin: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="block text-sm font-medium text-slate-700 dark:text-white mb-2">
+                        <label className="block text-sm font-medium text-slate-800 dark:text-white mb-2">
                           Extrait *
                         </label>
                         <textarea
                           {...register('excerpt')}
                           rows={2}
-                          className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-gray-700 transition-all placeholder:text-gray-500 focus:border-blue-500 focus:outline-none focus:transition-shadow"
+                          className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-slate-900 transition-all placeholder:text-slate-700 focus:border-blue-500 focus:outline-none focus:transition-shadow"
                           placeholder="Extrait de l'actualité"
                         />
                         {errors.excerpt && (
@@ -532,13 +533,13 @@ const NewsAdmin: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="block text-sm font-medium text-slate-700 dark:text-white mb-2">
+                        <label className="block text-sm font-medium text-slate-800 dark:text-white mb-2">
                           Contenu *
                         </label>
                         <textarea
                           {...register('content')}
                           rows={6}
-                          className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-gray-700 transition-all placeholder:text-gray-500 focus:border-blue-500 focus:outline-none focus:transition-shadow"
+                          className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-slate-900 transition-all placeholder:text-slate-700 focus:border-blue-500 focus:outline-none focus:transition-shadow"
                           placeholder="Contenu complet de l'actualité"
                         />
                         {errors.content && (
@@ -548,12 +549,12 @@ const NewsAdmin: React.FC = () => {
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-sm font-medium text-slate-700 dark:text-white mb-2">
+                          <label className="block text-sm font-medium text-slate-800 dark:text-white mb-2">
                             URL de l'image *
                           </label>
                           <input
                             {...register('image')}
-                            className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-gray-700 transition-all placeholder:text-gray-500 focus:border-blue-500 focus:outline-none focus:transition-shadow"
+                            className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-slate-900 transition-all placeholder:text-slate-700 focus:border-blue-500 focus:outline-none focus:transition-shadow"
                             placeholder="https://example.com/image.jpg"
                           />
                           {errors.image && (
@@ -562,12 +563,12 @@ const NewsAdmin: React.FC = () => {
                         </div>
 
                         <div>
-                          <label className="block text-sm font-medium text-slate-700 dark:text-white mb-2">
+                          <label className="block text-sm font-medium text-slate-800 dark:text-white mb-2">
                             Auteur *
                           </label>
                           <input
                             {...register('author')}
-                            className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-gray-700 transition-all placeholder:text-gray-500 focus:border-blue-500 focus:outline-none focus:transition-shadow"
+                            className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-slate-900 transition-all placeholder:text-slate-700 focus:border-blue-500 focus:outline-none focus:transition-shadow"
                             placeholder="Nom de l'auteur"
                           />
                           {errors.author && (
@@ -578,12 +579,12 @@ const NewsAdmin: React.FC = () => {
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-sm font-medium text-slate-700 dark:text-white mb-2">
+                          <label className="block text-sm font-medium text-slate-800 dark:text-white mb-2">
                             Catégorie *
                           </label>
                           <select
                             {...register('category')}
-                            className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-gray-700 transition-all focus:border-blue-500 focus:outline-none focus:transition-shadow"
+                            className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-slate-900 transition-all focus:border-blue-500 focus:outline-none focus:transition-shadow"
                           >
                             <option value="">Sélectionner une catégorie</option>
                             <option value="lancement">Lancement</option>
@@ -596,12 +597,12 @@ const NewsAdmin: React.FC = () => {
                         </div>
 
                         <div>
-                          <label className="block text-sm font-medium text-slate-700 dark:text-white mb-2">
+                          <label className="block text-sm font-medium text-slate-800 dark:text-white mb-2">
                             Tags (séparés par des virgules)
                           </label>
                           <input
                             {...register('tags')}
-                            className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-gray-700 transition-all placeholder:text-gray-500 focus:border-blue-500 focus:outline-none focus:transition-shadow"
+                            className="focus:shadow-primary-outline text-sm leading-5.6 ease-soft block w-full appearance-none rounded-lg border border-solid border-gray-300 dark:bg-slate-850 dark:text-white bg-white bg-clip-padding py-2 px-3 text-slate-900 transition-all placeholder:text-slate-700 focus:border-blue-500 focus:outline-none focus:transition-shadow"
                             placeholder="Tag1, Tag2, Tag3"
                           />
                         </div>
@@ -631,24 +632,24 @@ const NewsAdmin: React.FC = () => {
                 {/* Table Section */}
                 <div className="flex-auto p-4">
                   <div className="overflow-x-auto">
-                    <table className="items-center w-full mb-0 align-top border-gray-200 text-slate-500">
+                    <table className="items-center w-full mb-0 align-top border-gray-200 text-slate-800">
                       <thead className="align-bottom">
                         <tr>
-                          <th className="px-6 py-3 font-bold text-left uppercase align-middle border border-solid border-gray-200 bg-transparent border-b-0 border-l-0 border-r-0 text-xs border-t-0 text-slate-400 opacity-70">
+                          <th className="px-6 py-3 font-bold text-left uppercase align-middle border border-solid border-gray-200 bg-transparent border-b-0 border-l-0 border-r-0 text-xs border-t-0 text-slate-500 opacity-90">
                             Actualité
                           </th>
-                          <th className="px-6 py-3 font-bold text-center uppercase align-middle border border-solid border-gray-200 bg-transparent border-b-0 border-l-0 border-r-0 text-xs border-t-0 text-slate-400 opacity-70">
+                          <th className="px-6 py-3 font-bold text-center uppercase align-middle border border-solid border-gray-200 bg-transparent border-b-0 border-l-0 border-r-0 text-xs border-t-0 text-slate-500 opacity-90">
                             Catégorie
                           </th>
-                          <th className="px-6 py-3 font-bold text-center uppercase align-middle border border-solid border-gray-200 bg-transparent border-b-0 border-l-0 border-r-0 text-xs border-t-0 text-slate-400 opacity-70">
+                          <th className="px-6 py-3 font-bold text-center uppercase align-middle border border-solid border-gray-200 bg-transparent border-b-0 border-l-0 border-r-0 text-xs border-t-0 text-slate-500 opacity-90">
                             Date
                           </th>
-                          <th className="px-6 py-3 font-semibold capitalize align-middle border border-solid border-gray-200 bg-transparent border-b-0 border-l-0 border-r-0 text-xs border-t-0 text-slate-400 opacity-70">
+                          <th className="px-6 py-3 font-semibold capitalize align-middle border border-solid border-gray-200 bg-transparent border-b-0 border-l-0 border-r-0 text-xs border-t-0 text-slate-500 opacity-90">
                             Actions
                           </th>
                         </tr>
                       </thead>
-                      <tbody>
+                      <tbody className="text-slate-900">
                         {filteredNews.length === 0 ? (
                           <tr>
                             <td colSpan={4} className="text-center py-8 text-gray-500">

@@ -42,25 +42,25 @@ const AddProductModal: React.FC<{
       <div className="bg-white rounded-xl p-6 max-w-lg w-full mx-4 max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-center mb-4">
           <h3 className="text-xl font-bold">Ajouter un produit</h3>
-          <button onClick={onClose} className="text-gray-500 hover:text-gray-700">
+          <button onClick={onClose} className="text-slate-500 hover:text-slate-700">
             <X className="w-6 h-6" />
           </button>
         </div>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">Nom *</label>
+            <label className="block text-sm font-medium text-slate-800 mb-2">Nom *</label>
             <input
               {...register('name')}
-              className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-gray-700 focus:border-blue-500 focus:outline-none"
+              className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-slate-900 focus:border-blue-500 focus:outline-none"
               placeholder="Nom du produit"
             />
             {errors.name && <p className="mt-1 text-sm text-red-600">{errors.name.message}</p>}
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">Catégorie *</label>
+            <label className="block text-sm font-medium text-slate-800 mb-2">Catégorie *</label>
             <select
               {...register('category')}
-              className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-gray-700 focus:border-blue-500 focus:outline-none"
+              className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-slate-900 focus:border-blue-500 focus:outline-none"
             >
               <option value="">Sélectionner une catégorie</option>
               {categories.filter(c => c.id !== 'all').map((cat) => (
@@ -70,29 +70,29 @@ const AddProductModal: React.FC<{
             {errors.category && <p className="mt-1 text-sm text-red-600">{errors.category.message}</p>}
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">Description *</label>
+            <label className="block text-sm font-medium text-slate-800 mb-2">Description *</label>
             <textarea
               {...register('description')}
               rows={3}
-              className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-gray-700 focus:border-blue-500 focus:outline-none"
+              className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-slate-900 focus:border-blue-500 focus:outline-none"
               placeholder="Description du produit"
             />
             {errors.description && <p className="mt-1 text-sm text-red-600">{errors.description.message}</p>}
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">Prix *</label>
+            <label className="block text-sm font-medium text-slate-800 mb-2">Prix *</label>
             <input
               {...register('price')}
-              className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-gray-700 focus:border-blue-500 focus:outline-none"
+              className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-slate-900 focus:border-blue-500 focus:outline-none"
               placeholder="Prix du produit"
             />
             {errors.price && <p className="mt-1 text-sm text-red-600">{errors.price.message}</p>}
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">Image (URL) *</label>
+            <label className="block text-sm font-medium text-slate-800 mb-2">Image (URL) *</label>
             <input
               {...register('image')}
-              className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-gray-700 focus:border-blue-500 focus:outline-none"
+              className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-slate-900 focus:border-blue-500 focus:outline-none"
               placeholder="https://..."
             />
             {errors.image && <p className="mt-1 text-sm text-red-600">{errors.image.message}</p>}
@@ -101,7 +101,7 @@ const AddProductModal: React.FC<{
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50"
+              className="px-4 py-2 text-slate-800 border border-gray-300 rounded-lg hover:bg-gray-50"
             >
               Annuler
             </button>
@@ -154,10 +154,10 @@ export default function ProductsAdmin() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 text-gray-900">
+    <div className="min-h-screen bg-slate-800 text-white">
       <div className="flex">
         {/* Sidebar */}
-        <aside className="w-64 h-screen bg-white shadow-xl">
+        <aside className="w-64 h-screen bg-slate-900 shadow-xl">
           <AdminSidebar />
         </aside>
         {/* Main Content */}
@@ -219,8 +219,8 @@ export default function ProductsAdmin() {
                   <Tag className="w-6 h-6 text-blue-600" />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm text-gray-600">Total Produits</p>
-                  <p className="text-2xl font-bold">{stats.totalProducts}</p>
+                  <p className="text-sm text-slate-800">Total Produits</p>
+                  <p className="text-2xl font-bold text-slate-900">{stats.totalProducts}</p>
                 </div>
               </div>
             </div>
@@ -230,8 +230,8 @@ export default function ProductsAdmin() {
                   <Tag className="w-6 h-6 text-green-600" />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm text-gray-600">Catégories</p>
-                  <p className="text-2xl font-bold">{stats.categories}</p>
+                  <p className="text-sm text-slate-800">Catégories</p>
+                  <p className="text-2xl font-bold text-slate-900">{stats.categories}</p>
                 </div>
               </div>
             </div>
@@ -241,40 +241,44 @@ export default function ProductsAdmin() {
                   <Filter className="w-6 h-6 text-yellow-600" />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm text-gray-600">Filtrés</p>
-                  <p className="text-2xl font-bold">{stats.filtered}</p>
+                  <p className="text-sm text-slate-800">Filtrés</p>
+                  <p className="text-2xl font-bold text-slate-900">{stats.filtered}</p>
                 </div>
               </div>
             </div>
           </div>
           {/* Table Section */}
           <div className="bg-white p-6 rounded-xl shadow-xl">
-            <table className="min-w-full table-auto">
-              <thead>
-                <tr className="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
-                  <th className="py-3 px-6 text-left">Produit</th>
-                  <th className="py-3 px-6 text-left">Catégorie</th>
-                  <th className="py-3 px-6 text-left">Prix</th>
-                  <th className="py-3 px-6 text-left">Statut</th>
-                  <th className="py-3 px-6 text-center">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="text-gray-700 text-sm font-light">
-                {products.map((product) => (
-                  <tr key={product.id} className="border-b border-gray-200 hover:bg-gray-100">
-                    <td className="py-3 px-6 text-left whitespace-nowrap">{product.name}</td>
-                    <td className="py-3 px-6 text-left">{categories.find(c => c.id === product.category)?.name || product.category}</td>
-                    <td className="py-3 px-6 text-left">{product.price}</td>
-                    <td className="py-3 px-6 text-left">
-                      <span className="bg-green-200 text-green-600 py-1 px-3 rounded-full text-xs">Disponible</span>
-                    </td>
-                    <td className="py-3 px-6 text-center">
-                      <button className="text-red-600 hover:text-red-800">Supprimer</button>
-                    </td>
+            <div className="overflow-x-auto rounded-xl shadow">
+              <table className="min-w-full table-auto rounded-xl overflow-hidden">
+                <thead>
+                  <tr className="bg-gray-100 text-slate-800 uppercase text-sm leading-normal sticky top-0 z-10">
+                    <th className="py-3 px-6 text-left">Produit</th>
+                    <th className="py-3 px-6 text-left">Catégorie</th>
+                    <th className="py-3 px-6 text-left">Prix</th>
+                    <th className="py-3 px-6 text-left">Statut</th>
+                    <th className="py-3 px-6 text-center">Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="text-slate-900 text-sm font-light">
+                  {products.map((product, idx) => (
+                    <tr key={product.id} className={`border-b border-gray-200 ${idx % 2 === 0 ? 'bg-gray-50' : 'bg-white'} hover:bg-cyan-50 transition-colors`}>
+                      <td className="py-3 px-6 text-left whitespace-nowrap">{product.name}</td>
+                      <td className="py-3 px-6 text-left">{categories.find(c => c.id === product.category)?.name || product.category}</td>
+                      <td className="py-3 px-6 text-left">{product.price}</td>
+                      <td className="py-3 px-6 text-left">
+                        <span className="bg-green-200 text-green-600 py-1 px-3 rounded-full text-xs">Disponible</span>
+                      </td>
+                      <td className="py-3 px-6 text-center flex gap-2 justify-center items-center">
+                        <button className="text-blue-600 hover:text-blue-800 transition-colors px-2 py-1 rounded hover:bg-blue-50">Voir</button>
+                        <button className="text-green-600 hover:text-green-800 transition-colors px-2 py-1 rounded hover:bg-green-50">Éditer</button>
+                        <button className="text-red-600 hover:text-red-800 transition-colors px-2 py-1 rounded hover:bg-red-50">Supprimer</button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
           {/* Modale d'ajout */}
           {showAddModal && (

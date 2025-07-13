@@ -16,10 +16,10 @@ export default function Dashboard() {
   const isLoading = false;
 
   return (
-    <div className="min-h-screen bg-gray-100 text-gray-900">
+    <div className="min-h-screen bg-slate-800 text-white">
       <div className="flex">
         {/* Sidebar */}
-        <aside className="w-64 h-screen bg-white shadow-xl">
+        <aside className="w-64 h-screen bg-slate-900 shadow-xl">
           <AdminSidebar />
         </aside>
         {/* Main Content */}
@@ -81,8 +81,8 @@ export default function Dashboard() {
                   <Tag className="w-6 h-6 text-blue-600" />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm text-gray-600">Total Produits</p>
-                  <p className="text-2xl font-bold">{stats.totalProducts}</p>
+                  <p className="text-sm text-slate-800">Total Produits</p>
+                  <p className="text-2xl font-bold text-slate-900">{stats.totalProducts}</p>
                 </div>
               </div>
             </div>
@@ -92,8 +92,8 @@ export default function Dashboard() {
                   <Tag className="w-6 h-6 text-green-600" />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm text-gray-600">Total Actualités</p>
-                  <p className="text-2xl font-bold">{stats.totalNews}</p>
+                  <p className="text-sm text-slate-800">Total Actualités</p>
+                  <p className="text-2xl font-bold text-slate-900">{stats.totalNews}</p>
                 </div>
               </div>
             </div>
@@ -103,52 +103,52 @@ export default function Dashboard() {
                   <Filter className="w-6 h-6 text-yellow-600" />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm text-gray-600">Catégories</p>
-                  <p className="text-2xl font-bold">{stats.categories}</p>
+                  <p className="text-sm text-slate-800">Catégories</p>
+                  <p className="text-2xl font-bold text-slate-900">{stats.categories}</p>
                 </div>
               </div>
             </div>
           </div>
           {/* Contenu principal (KPI, graphiques, tableaux, etc.) */}
           <div className="bg-white p-6 rounded-xl shadow-xl">
-            <h3 className="text-lg font-semibold mb-4">Aperçu du Dashboard</h3>
+            <h3 className="text-lg font-semibold mb-4 text-slate-900">Aperçu du Dashboard</h3>
             {/* Placeholder pour KPI, graphiques, etc. */}
             <div className="h-48 bg-gray-100 rounded mb-6"></div>
             {/* Tableaux ou autres sections */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
               {/* Product Table */}
               <div className="bg-white p-6 rounded-xl shadow-xl">
-                <h4 className="text-lg font-semibold mb-4">Derniers Produits Ajoutés</h4>
+                <h4 className="text-lg font-semibold mb-4 text-slate-900">Derniers Produits Ajoutés</h4>
                 <ul className="divide-y divide-gray-200">
                   <li className="py-2 flex justify-between">
-                    <span>Système de Sécurité Avancé Pro X1</span>
-                    <span className="text-sm text-gray-500">Security</span>
+                    <span className="text-slate-900">Système de Sécurité Avancé Pro X1</span>
+                    <span className="text-sm text-slate-700">Security</span>
                   </li>
                   <li className="py-2 flex justify-between">
-                    <span>Hub Domotique Intelligent Smart Home Pro</span>
-                    <span className="text-sm text-gray-500">Domotique</span>
+                    <span className="text-slate-900">Hub Domotique Intelligent Smart Home Pro</span>
+                    <span className="text-sm text-slate-700">Domotique</span>
                   </li>
                   <li className="py-2 flex justify-between">
-                    <span>Éclairage LED Architectural LuxPro</span>
-                    <span className="text-sm text-gray-500">Lighting</span>
+                    <span className="text-slate-900">Éclairage LED Architectural LuxPro</span>
+                    <span className="text-sm text-slate-700">Lighting</span>
                   </li>
                   <li className="py-2 flex justify-between">
-                    <span>Interphone Vidéo Connecté SecureEntry</span>
-                    <span className="text-sm text-gray-500">Security</span>
+                    <span className="text-slate-900">Interphone Vidéo Connecté SecureEntry</span>
+                    <span className="text-sm text-slate-700">Security</span>
                   </li>
                 </ul>
               </div>
               {/* News Section */}
               <div className="bg-white p-6 rounded-xl shadow-xl">
-                <h4 className="text-lg font-semibold mb-4">Dernières Actualités</h4>
+                <h4 className="text-lg font-semibold mb-4 text-slate-900">Dernières Actualités</h4>
                 <ul className="divide-y divide-gray-200">
                   <li className="py-2">
-                    <p className="font-semibold">Nouvelle gamme de caméras IP Hikvision 4K</p>
-                    <p className="text-sm text-gray-500">15/01/2024</p>
+                    <p className="font-semibold text-slate-900">Nouvelle gamme de caméras IP Hikvision 4K</p>
+                    <p className="text-sm text-slate-700">15/01/2024</p>
                   </li>
                   <li className="py-2">
-                    <p className="font-semibold">Participation au Salon de l'Électricité 2024</p>
-                    <p className="text-sm text-gray-500">10/01/2024</p>
+                    <p className="font-semibold text-slate-900">Participation au Salon de l'Électricité 2024</p>
+                    <p className="text-sm text-slate-700">10/01/2024</p>
                   </li>
                 </ul>
               </div>
