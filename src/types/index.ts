@@ -10,3 +10,15 @@ export interface Product {
   featured: boolean;
 }
 
+export interface NewsArticle {
+  id: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  image: string;
+  date: string;
+  author: string;
+  category: 'lancement' | 'evenement' | 'partenariat';
+  tags: string[];
+}
+
