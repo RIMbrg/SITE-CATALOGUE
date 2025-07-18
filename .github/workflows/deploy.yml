@@ -24,7 +24,7 @@ jobs:
             docker compose build --no-cache --pull
             docker compose up -d --force-recreate
 
-      # ✅  SUCCÈS
+      # ✅ SUCCÈS
       - name: Telegram success
         if: success()
         uses: appleboy/telegram-action@v0.4.0
