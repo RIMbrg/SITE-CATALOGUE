@@ -52,3 +52,5 @@ jobs:
             <b>🔴 Échec du déploiement AHSAT</b>
             <b>SHA :</b> <code>${{ github.sha }}</code><br/>
             <a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">Logs ↗︎</a>
+
+            
