@@ -11,7 +11,9 @@ const Contact: React.FC = () => {
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
@@ -20,265 +22,160 @@ const Contact: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate form submission
     setIsSubmitted(true);
     setTimeout(() => setIsSubmitted(false), 3000);
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-3xl font-bold text-gray-900 mb-4">Contact</h1>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Contactez-nous pour discuter de vos projets. Notre équipe d'experts est à votre écoute.
+    <div className="min-h-screen bg-gradient-to-b from-slate-100 to-white pb-16">
+      {/* Hero Section */}
+      <div className="relative h-72 bg-cover bg-center rounded-xl shadow-md mb-12 overflow-hidden"
+        style={{ backgroundImage: `url('src/images/iii.jpg')` }}>
+        <div className="text-center pt-16">
+          <h1 className="text-4xl font-extrabold text-gray-900 mb-2 tracking-tight">Contactez-nous</h1>
+          <p className="text-gray-600 max-w-2xl mx-auto text-lg">
+            Notre équipe d'experts est à votre disposition pour discuter de vos besoins ou projets.
           </p>
         </div>
+      </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Contact Information */}
-          <div className="space-y-8">
-            <div className="bg-white rounded-lg shadow-sm p-6">
-              <h2 className="text-xl font-semibold text-gray-900 mb-6">
-                Nos coordonnées
-              </h2>
-              
-              <div className="space-y-4">
-                <div className="flex items-start space-x-3">
-                  <MapPin className="w-5 h-5 text-blue-600 mt-1" />
-                  <div>
-                    <h3 className="font-medium text-gray-900">
-                      Adresse
-                    </h3>
-                    <p className="text-gray-600">
-                      123 Avenue des Champs-Élysées<br />
-                      75008 Paris, France
-                    </p>
-                  </div>
-                </div>
 
-                <div className="flex items-start space-x-3">
-                  <Phone className="w-5 h-5 text-blue-600 mt-1" />
-                  <div>
-                    <h3 className="font-medium text-gray-900">
-                      Téléphone
-                    </h3>
-                    <p className="text-gray-600">+33 1 23 45 67 89</p>
-                    <p className="text-gray-600">+33 1 23 45 67 90</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-3">
-                  <Mail className="w-5 h-5 text-blue-600 mt-1" />
-                  <div>
-                    <h3 className="font-medium text-gray-900">
-                      Email
-                    </h3>
-                    <p className="text-gray-600">contact@techsecure-pro.com</p>
-                    <p className="text-gray-600">support@techsecure-pro.com</p>
-                  </div>
-                </div>
-
-                
-
-                <div className="flex items-start space-x-3">
-                  <Clock className="w-5 h-5 text-blue-600 mt-1" />
-                  <div>
-                    <h3 className="font-medium text-gray-900">
-                      Horaires d'ouverture
-                    </h3>
-                    <p className="text-gray-600">
-                      Lundi - Vendredi: 8h00 - 18h00
-                    </p>
-                    <p className="text-gray-600">
-                      Samedi: 9h00 - 12h00
-                    </p>
-                    <p className="text-gray-600">
-                      Dimanche: Fermé
-                    </p>
-                    <p className="text-gray-600 mt-2">
-                      <strong>Été (Juillet-Août):</strong>
-                    </p>
-                    <p className="text-gray-600">
-                      Lundi - Vendredi: 8h00 - 17h00
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Map */}
-            <div className="bg-white rounded-lg shadow-sm p-6">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">
-                Localisation
-              </h2>
-              <div className="bg-gray-200 h-64 rounded-lg flex items-center justify-center">
-                <div className="text-center">
-                  <MapPin className="w-12 h-12 text-gray-400 mx-auto mb-2" />
-                  <p className="text-gray-500">
-                    Carte interactive
-                  </p>
-                  <p className="text-sm text-gray-400">
-                    Paris, France
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Additional Offices */}
-            <div className="bg-white rounded-lg shadow-sm p-6">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">
-                Autres bureaux
-              </h2>
-              
-              <div className="space-y-4">
-                <div className="border-l-4 border-blue-600 pl-4">
-                  <h3 className="font-medium text-gray-900">Lyon</h3>
-                  <p className="text-gray-600 text-sm">45 Rue de la République, 69002 Lyon</p>
-                  <p className="text-gray-600 text-sm">+33 4 78 90 12 34</p>
-                </div>
-                
-                <div className="border-l-4 border-green-600 pl-4">
-                  <h3 className="font-medium text-gray-900">Marseille</h3>
-                  <p className="text-gray-600 text-sm">12 Boulevard Michelet, 13008 Marseille</p>
-                  <p className="text-gray-600 text-sm">+33 4 91 23 45 67</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Contact Form */}
-          <div className="bg-white rounded-lg shadow-sm p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-6">
-              Envoyez-nous un message
-            </h2>
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Nom complet *
-                  </label>
-                  <input
-                    type="text"
-                    name="name"
-                    required
-                    value={formData.name}
-                    onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Email *
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    required
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Téléphone
-                  </label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Sujet *
-                  </label>
-                  <select
-                    name="subject"
-                    required
-                    value={formData.subject}
-                    onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  >
-                    <option value="">
-                      Sélectionnez un sujet
-                    </option>
-                    <option value="info">
-                      Demande d'information
-                    </option>
-                    <option value="quote">
-                      Demande de devis
-                    </option>
-                    <option value="support">
-                      Support technique
-                    </option>
-                    <option value="partnership">
-                      Partenariat
-                    </option>
-                  </select>
-                </div>
-              </div>
-
+      {/* Coordonnées + Formulaire */}
+<div className="container mx-auto px-4">
+  <div className="bg-white rounded-2xl shadow-md p-8 flex flex-col lg:flex-row gap-8">
+        {/* Coordonnées */}
+    <div className="w-full lg:w-1/2 space-y-6">
+          <h2 className="text-xl font-semibold text-cyan-600">Nos coordonnées</h2>
+          {[
+            {
+              icon: <MapPin className="w-5 h-5 text-cyan-500" />,
+              title: 'Adresse',
+              content: <>Route Tunis ,km 0,5 ,Sfax 3002<br />Sfax – Tunisie</>
+            },
+            {
+              icon: <Phone className="w-5 h-5 text-cyan-500" />,
+              title: 'Téléphone',
+              content: <>+216 70 687 000<br />+216 98 662 158</>
+            },
+            {
+              icon: <Mail className="w-5 h-5 text-cyan-500" />,
+              title: 'Email',
+              content: <>contact@ahsat.tn<br />support@ahsat.tn</>
+            },
+            {
+              icon: <Clock className="w-5 h-5 text-cyan-500" />,
+              title: 'Horaires',
+              content: (
+                <>
+                  Lundi - Vendredi : 8h30 - 17h30<br />
+                  <span className="mt-1 block text-sm text-gray-500">Fermé les week-ends et jours fériés</span>
+                </>
+              )
+            }
+          ].map((item, i) => (
+            <div key={i} className="flex items-start gap-3">
+              {item.icon}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Message *
-                </label>
-                <textarea
-                  name="message"
-                  required
-                  rows={6}
-                  value={formData.message}
+                <h3 className="font-semibold text-gray-800">{item.title}</h3>
+                <p className="text-gray-600 text-sm leading-relaxed">{item.content}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Formulaire */}
+    <div className="w-full lg:w-1/2">
+          <h2 className="text-2xl font-semibold text-cyan-700 mb-6">Envoyez-nous un message</h2>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {[
+                { name: 'name', label: 'Nom complet *', type: 'text' },
+                { name: 'email', label: 'Email *', type: 'email' }
+              ].map(({ name, label, type }) => (
+                <div key={name}>
+                  <label className="text-sm font-medium text-gray-700">{label}</label>
+                  <input
+                    name={name}
+                    type={type}
+                    required
+                    value={formData[name as keyof typeof formData]}
+                    onChange={handleInputChange}
+                    className="mt-1 w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-cyan-500 focus:outline-none"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="text-sm font-medium text-gray-700">Téléphone</label>
+                <input
+                  name="phone"
+                  type="tel"
+                  value={formData.phone}
                   onChange={handleInputChange}
-                  placeholder="Décrivez votre projet ou votre demande..."
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="mt-1 w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-cyan-500 focus:outline-none"
                 />
               </div>
-
-              <button
-                type="submit"
-                disabled={isSubmitted}
-                className={`w-full flex items-center justify-center space-x-2 px-6 py-3 rounded-lg font-semibold transition-colors ${
-                  isSubmitted
-                    ? 'bg-green-600 text-white'
-                    : 'bg-blue-600 hover:bg-blue-700 text-white'
-                }`}
-              >
-                <Send className="w-5 h-5" />
-                <span>
-                  {isSubmitted
-                    ? 'Message envoyé!'
-                    : 'Envoyer le message'
-                  }
-                </span>
-              </button>
-            </form>
-
-            {/* Emergency Contact */}
-            <div className="mt-8 p-4 bg-red-50 rounded-lg">
-              <h3 className="text-lg font-semibold text-red-900 mb-2">
-                Urgence?
-              </h3>
-              <p className="text-red-800 mb-3">
-                Pour les urgences techniques, contactez notre ligne d'assistance 24h/24.
-              </p>
-              <div className="flex items-center space-x-2">
-                <Phone className="w-4 h-4 text-red-600" />
-                <span className="font-semibold text-red-900">+33 1 23 45 67 99</span>
+              <div>
+                <label className="text-sm font-medium text-gray-700">Sujet *</label>
+                <select
+                  name="subject"
+                  required
+                  value={formData.subject}
+                  onChange={handleInputChange}
+                  className="mt-1 w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-cyan-500 focus:outline-none"
+                >
+                  <option value="">Sélectionnez un sujet</option>
+                  <option value="info">Demande d'information</option>
+                  <option value="quote">Demande de devis</option>
+                  <option value="support">Support technique</option>
+                  <option value="partnership">Partenariat</option>
+                </select>
               </div>
             </div>
-          </div>
+
+            <div>
+              <label className="text-sm font-medium text-gray-700">Message *</label>
+              <textarea
+                name="message"
+                required
+                rows={6}
+                value={formData.message}
+                onChange={handleInputChange}
+                placeholder="Décrivez votre projet ou votre demande..."
+                className="mt-1 w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-cyan-500 focus:outline-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={isSubmitted}
+              className={`w-full flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold text-white transition-colors ${
+                isSubmitted ? 'bg-green-500' : 'bg-cyan-600 hover:bg-cyan-700'
+              }`}
+            >
+              <Send className="w-5 h-5" />
+              {isSubmitted ? 'Message envoyé !' : 'Envoyer le message'}
+            </button>
+          </form>
+          
         </div>
       </div>
+            {/* Google Map */}
+      <div className="max-w-7xl mx-auto px-4 mb-10">
+        <iframe
+          title="AHSAT Localisation"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3221.944641385973!2d10.7582414!3d34.7468305!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1301d3facc8ca569%3A0x9a1e6c3102621157!2sBureau%20ERITECH!5e0!3m2!1sfr!2stn!4v1692715012345"
+          width="100%"
+          height="300"
+          className="rounded-lg border w-full"
+          loading="lazy"
+          allowFullScreen
+        ></iframe>
+      
+      </div>
+    </div>
     </div>
   );
 };

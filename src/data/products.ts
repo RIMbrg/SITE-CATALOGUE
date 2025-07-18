@@ -1,12 +1,14 @@
 import { Product } from '../types';
 
 export const products: Product[] = [
+    
   {
     id: '1',
     name: 'Système de Sécurité Avancé Pro X1',
     category: 'security',
     description: 'Système de sécurité intelligent avec reconnaissance faciale et détection d\'intrusion.',
     price: 'Sur devis',
+
     image: 'https://images.pexels.com/photos/2599244/pexels-photo-2599244.jpeg?auto=compress&cs=tinysrgb&w=800',
     specs: {
       'Résolution': '4K Ultra HD',
@@ -17,6 +19,7 @@ export const products: Product[] = [
     },
     documentation: ['Manuel d\'installation', 'Guide de configuration', 'Fiche technique'],
     featured: true
+  
   },
   {
     id: '2',
@@ -72,8 +75,10 @@ export const products: Product[] = [
 ];
 
 export const categories = [
-  { id: 'all', name: 'Tous les produits', nameAr: 'جميع المنتجات' },
-  { id: 'security', name: 'Sécurité', nameAr: 'الأمان' },
-  { id: 'homeAutomation', name: 'Domotique', nameAr: 'الأتمتة المنزلية' },
-  { id: 'lighting', name: 'Éclairage', nameAr: 'الإضاءة' }
+  { id: 'all', name: 'Tous les produits' },
+  { id: 'security', name: 'Sécurité' },
+  { id: 'homeAutomation', name: 'Domotique' },
+  { id: 'electricity', name: 'Électricité' },
+  { id: 'network', name: 'Réseau' }
+
 ];

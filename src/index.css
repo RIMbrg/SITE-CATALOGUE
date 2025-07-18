@@ -4,10 +4,10 @@
 
 /* AHSat Custom CSS Variables */
 :root {
-  --ahsat-cyan: #00BFFF;
+  --ahsat-cyan: #06B6D4;
   --ahsat-black: #000000;
   --ahsat-white: #FFFFFF;
-  --ahsat-dark-gray: #1a1a1a;
+  --ahsat-dark-gray: #1E293B;
   --ahsat-medium-gray: #666666;
   --ahsat-light-gray: #f5f5f5;
   --ahsat-success: #00CC66;
@@ -47,6 +47,36 @@ h1, h2, h3, h4, h5, h6 {
   100% {
     transform: rotate(360deg);
   }
+}
+.orbital-animation {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+/* styles.css */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.orbital-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  animation: orbit 20s linear infinite;
 }
 
 @keyframes data-flow {

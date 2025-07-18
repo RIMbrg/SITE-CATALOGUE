@@ -1,13 +1,28 @@
-// Gestion simple de la session admin avec localStorage
+const ADMIN_KEY = 'ahsat_admin_token';
 
-const ADMIN_KEY = 'ahsat_admin_logged_in';
+export async function loginAdmin(login: string, password: string): Promise<boolean> {
+  try {
+    const res = await fetch('http://localhost:3001/api/auth/login', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ login, password })
+    });
 
-export function loginAdmin(login: string, password: string): boolean {
-  if (login === 'admin' && password === 'ahs@t2025') {
-    localStorage.setItem(ADMIN_KEY, 'true');
-    return true;
+    const data = await res.json();
+
+    if (res.ok && data.token) {
+      localStorage.setItem(ADMIN_KEY, data.token);
+      return true;
+    } else {
+      console.error('Erreur de login :', data.error);
+      return false;
+    }
+  } catch (error) {
+    console.error('Erreur de connexion :', error);
+    return false;
   }
-  return false;
 }
 
 export function logoutAdmin() {
@@ -15,5 +30,9 @@ export function logoutAdmin() {
 }
 
 export function isAdminLoggedIn(): boolean {
-  return localStorage.getItem(ADMIN_KEY) === 'true';
-} 
+  return !!localStorage.getItem(ADMIN_KEY);
+}
+
+export function getAdminToken(): string | null {
+  return localStorage.getItem(ADMIN_KEY);
+}

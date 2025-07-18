@@ -14,9 +14,11 @@ const Login: React.FC = () => {
     }
   }, [navigate]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (loginAdmin(login, password)) {
+    const success = await loginAdmin(login, password);
+
+    if (success) {
       setError('');
       navigate('/admin', { replace: true });
     } else {
@@ -32,9 +34,7 @@ const Login: React.FC = () => {
       >
         <h1 className="text-2xl font-bold mb-6 text-center text-cyan-700">Connexion administrateur</h1>
         <div className="mb-4">
-          <label className="block text-gray-700 mb-2" htmlFor="login">
-            Identifiant
-          </label>
+          <label className="block text-gray-700 mb-2" htmlFor="login">Identifiant</label>
           <input
             id="login"
             type="text"
@@ -47,9 +47,7 @@ const Login: React.FC = () => {
           />
         </div>
         <div className="mb-6">
-          <label className="block text-gray-700 mb-2" htmlFor="password">
-            Mot de passe
-          </label>
+          <label className="block text-gray-700 mb-2" htmlFor="password">Mot de passe</label>
           <input
             id="password"
             type="password"
@@ -73,4 +71,4 @@ const Login: React.FC = () => {
   );
 };
 
-export default Login; 
+export default Login;

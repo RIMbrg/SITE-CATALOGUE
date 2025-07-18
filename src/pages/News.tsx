@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+
+import React, { useState, useEffect } from 'react';
 import { Calendar, User, Tag, ArrowRight, Search, Filter } from 'lucide-react';
 
 interface NewsArticle {
@@ -14,6 +15,7 @@ interface NewsArticle {
 }
 
 const News: React.FC = () => {
+  const [articles, setArticles] = useState<NewsArticle[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedArticle, setSelectedArticle] = useState<string | null>(null);
@@ -25,63 +27,13 @@ const News: React.FC = () => {
     { id: 'partenariat', name: 'Partenariats' }
   ];
 
-  const articles: NewsArticle[] = [
-    {
-      id: '1',
-      title: 'Nouvelle gamme de caméras IP Hikvision 4K',
-      excerpt: 'AHSAT lance sa nouvelle gamme de caméras IP haute définition avec technologie de reconnaissance faciale.',
-      content: 'AHSAT est fier d\'annoncer le lancement de sa nouvelle gamme de caméras IP Hikvision 4K. Ces caméras révolutionnaires intègrent la technologie de reconnaissance faciale et offrent une qualité d\'image exceptionnelle même en conditions de faible luminosité. Disponibles en version intérieure et extérieure, elles s\'adaptent à tous les environnements professionnels.',
-      image: 'https://images.pexels.com/photos/8566472/pexels-photo-8566472.jpeg?auto=compress&cs=tinysrgb&w=800',
-      date: '2024-01-15',
-      author: 'Équipe AHSAT',
-      category: 'lancement',
-      tags: ['Sécurité', 'Hikvision', '4K']
-    },
-    {
-      id: '2',
-      title: 'Participation au Salon de l\'Électricité 2024',
-      excerpt: 'AHSAT sera présent au Salon de l\'Électricité de Tunis du 20 au 22 mars 2024.',
-      content: 'AHSAT participera au Salon de l\'Électricité de Tunis qui se tiendra du 20 au 22 mars 2024 au Palais des Expositions. Notre équipe présentera ses dernières innovations en matière d\'éclairage LED, de domotique et de solutions de sécurité. Venez nous rencontrer sur le stand A15 pour découvrir nos nouvelles solutions.',
-      image: 'https://images.pexels.com/photos/8730896/pexels-photo-8730896.jpeg?auto=compress&cs=tinysrgb&w=800',
-      date: '2024-01-10',
-      author: 'Équipe AHSAT',
-      category: 'evenement',
-      tags: ['Salon', 'Électricité', 'Innovation']
-    },
-    {
-      id: '3',
-      title: 'Nouveau partenariat avec Legrand Tunisie',
-      excerpt: 'AHSAT signe un accord de distribution exclusive avec Legrand pour la région de Sfax.',
-      content: 'AHSAT est ravi d\'annoncer la signature d\'un nouveau partenariat stratégique avec Legrand Tunisie. Cet accord nous confère la distribution exclusive des produits Legrand dans la région de Sfax. Cette collaboration renforce notre position de leader dans le domaine de l\'électricité et de la domotique.',
-      image: 'https://images.pexels.com/photos/2507010/pexels-photo-2507010.jpeg?auto=compress&cs=tinysrgb&w=800',
-      date: '2024-01-05',
-      author: 'Équipe AHSAT',
-      category: 'partenariat',
-      tags: ['Legrand', 'Partenariat', 'Distribution']
-    },
-    {
-      id: '4',
-      title: 'Lancement de la gamme domotique NIVISS',
-      excerpt: 'Découvrez notre nouvelle gamme de solutions domotiques NIVISS pour la maison connectée.',
-      content: 'AHSAT lance sa gamme complète de solutions domotiques NIVISS. Cette gamme comprend des interrupteurs connectés, des thermostats intelligents et des systèmes de contrôle d\'éclairage. Tous ces produits sont compatibles avec les principales plateformes domotiques du marché.',
-      image: 'https://images.pexels.com/photos/206784/pexels-photo-206784.jpeg?auto=compress&cs=tinysrgb&w=800',
-      date: '2023-12-20',
-      author: 'Équipe AHSAT',
-      category: 'lancement',
-      tags: ['Domotique', 'NIVISS', 'Maison connectée']
-    },
-    {
-      id: '5',
-      title: 'Journée technique sur la cybersécurité',
-      excerpt: 'AHSAT organise une journée technique dédiée à la cybersécurité des systèmes de surveillance.',
-      content: 'AHSAT organise une journée technique spécialisée sur la cybersécurité des systèmes de surveillance. Cette journée s\'adresse aux professionnels du secteur et abordera les bonnes pratiques pour sécuriser les installations de vidéosurveillance contre les cyberattaques.',
-      image: 'https://images.pexels.com/photos/2599244/pexels-photo-2599244.jpeg?auto=compress&cs=tinysrgb&w=800',
-      date: '2023-12-15',
-      author: 'Équipe AHSAT',
-      category: 'evenement',
-      tags: ['Cybersécurité', 'Formation', 'Sécurité']
-    }
-  ];
+  // 🔁 Chargement des actualités depuis le backend
+  useEffect(() => {
+    fetch('http://localhost:3001/api/news')
+      .then(res => res.json())
+      .then(data => setArticles(data))
+      .catch(err => console.error('Erreur chargement actualités:', err));
+  }, []);
 
   const filteredArticles = articles.filter(article => {
     const matchesSearch = article.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -120,15 +72,30 @@ const News: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-4">Actualités</h1>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Restez informé des dernières innovations, événements et partenariats d'AHSAT.
-          </p>
-        </div>
+ <div className="min-h-screen bg-gray-50">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    {/* === En-tête Hero === */}
+    <div
+      className="relative h-72 bg-cover bg-center rounded-xl shadow-md mb-12 overflow-hidden"
+      style={{ backgroundImage: `url('src/images/news.jpg')` }}
+    >
+      <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-black/30" />
+      <div className="relative z-10 flex flex-col items-center justify-center h-full text-white text-center px-4">
+        <h1 className="text-4xl md:text-5xl font-bold">Actualités</h1>
+        <p className="mt-2 text-sm md:text-base text-gray-100">
+          Accueil / <span className="font-semibold text-white">Actualités</span>
+        </p>
+      </div>
+    </div>
+
+    {/* === Intro Description === */}
+    <div className="text-center mb-12">
+      <p className="text-gray-600 max-w-2xl mx-auto text-base md:text-lg leading-relaxed">
+        Suivez nos dernières actualités : annonces de nouveaux produits, événements professionnels et partenariats stratégiques.
+      </p>
+    </div>
+
 
         {/* Search and Filter */}
         <div className="bg-white p-6 rounded-lg shadow-sm mb-8">
@@ -220,38 +187,30 @@ const News: React.FC = () => {
         {/* Articles Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredArticles.slice(1).map((article) => (
-            <div key={article.id} className="bg-white rounded-lg shadow-sm hover:shadow-lg transition-shadow overflow-hidden">
-              <img 
-                src={article.image} 
-                alt={article.title}
-                className="w-full h-48 object-cover"
-              />
-              <div className="p-6">
-                <div className="flex items-center space-x-4 text-sm text-gray-500 mb-3">
-                  <div className="flex items-center space-x-1">
-                    <Calendar className="w-4 h-4" />
-                    <span>{new Date(article.date).toLocaleDateString()}</span>
-                  </div>
-                  <div className="flex items-center space-x-1">
-                    <User className="w-4 h-4" />
-                    <span>{article.author}</span>
-                  </div>
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">{article.title}</h3>
-                <p className="text-gray-600 text-sm mb-4 line-clamp-3">{article.excerpt}</p>
-                <div className="flex items-center justify-between">
-                  <span className={`text-xs px-2 py-1 rounded-full font-medium ${getCategoryColor(article.category)}`}>
-                    {getCategoryName(article.category)}
-                  </span>
-                  <button
-                    onClick={() => setSelectedArticle(article.id)}
-                    className="text-blue-600 hover:text-blue-700 text-sm font-semibold"
-                  >
-                    Lire
-                  </button>
-                </div>
-              </div>
-            </div>
+         <div key={article.id} className="bg-white rounded-md shadow hover:shadow-md transition overflow-hidden">
+  <div className="relative">
+    <img src={article.image} alt={article.title} className="w-full h-40 object-cover" />
+    <div className="absolute top-2 left-2 bg-white px-3 py-1 text-xs font-bold text-gray-700 shadow rounded">
+      {new Date(article.date).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' }).toUpperCase()}
+    </div>
+  </div>
+  <div className="p-4">
+    <h3 className="text-base font-bold text-gray-800 mb-2">{article.title}</h3>
+    <p className="text-sm text-gray-600 mb-3 line-clamp-3">{article.excerpt}</p>
+    <div className="flex justify-between items-center">
+      <span className={`text-xs px-2 py-1 rounded-full font-medium ${getCategoryColor(article.category)}`}>
+        {getCategoryName(article.category)}
+      </span>
+      <button
+        onClick={() => setSelectedArticle(article.id)}
+        className="text-sm text-blue-600 hover:underline"
+      >
+        Lire
+      </button>
+    </div>
+  </div>
+</div>
+
           ))}
         </div>
 

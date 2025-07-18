@@ -18,7 +18,7 @@ const productSchema = z.object({
 type ProductFormData = z.infer<typeof productSchema>;
 
 const AddProductModal: React.FC<{
-  categories: { id: string; name: string; nameAr: string }[];
+  categories: { id: string; name: string}[];
   onAdd: (data: ProductFormData) => void;
   onClose: () => void;
   isLoading: boolean;
@@ -135,23 +135,32 @@ export default function ProductsAdmin() {
   const searchTerm = '';
   const selectedCategory = 'all';
 
-  const handleAddProduct = async (data: ProductFormData) => {
-    setIsLoading(true);
-    try {
-      addProduct({
+const handleAddProduct = async (data: ProductFormData) => {
+  setIsLoading(true);
+  try {
+    const response = await fetch('http://localhost:5000/api/products', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
         ...data,
-        specs: {},
-        documentation: [],
-        featured: false,
-      });
-      setShowAddModal(false);
-      setToast({ type: 'success', message: 'Produit ajouté avec succès !' });
-    } catch (e) {
-      setToast({ type: 'error', message: 'Erreur lors de l\'ajout du produit.' });
-    } finally {
-      setIsLoading(false);
-    }
-  };
+        specs: {}, // ou récupérés du formulaire
+        documentation: [], // idem
+        featured: false
+      })
+    });
+
+    if (!response.ok) throw new Error('Échec de l\'enregistrement');
+
+    const result = await response.json();
+    setShowAddModal(false);
+    setToast({ type: 'success', message: 'Produit ajouté avec succès !' });
+  } catch (e) {
+    setToast({ type: 'error', message: 'Erreur lors de l\'ajout du produit.' });
+  } finally {
+    setIsLoading(false);
+  }
+};
+
 
   return (
     <div className="min-h-screen bg-slate-800 text-white">
@@ -291,7 +300,7 @@ export default function ProductsAdmin() {
           )}
           {/* Toast */}
           {toast && (
-            <Toast
+            <Toast 
               type={toast.type}
               message={toast.message}
               onClose={() => setToast(null)}
