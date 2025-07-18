@@ -1,4 +1,5 @@
 name: Deploy-AHSAT
+
 on:
   push:
     branches: [ main ]
@@ -19,28 +20,27 @@ jobs:
           script: |
             set -e
             cd /opt/PROJETS/AHSAT
-            echo "⏩ Deploy $(git rev-parse --short HEAD)"
+            echo "⏩ Deploy commit $(git rev-parse --short HEAD)"
             docker compose build --no-cache --pull
             docker compose up -d --force-recreate
 
-      # ----------------------  ✔️  SUCCÈS  ----------------------
-      - name: Telegram – success
+      # ✅ Succès
+      - name: Telegram success
         if: success()
         uses: appleboy/telegram-action@v0.4.0
         with:
           to: ${{ secrets.TG_CHAT_ID }}
           token: ${{ secrets.TG_TOKEN }}
-          format: markdownv2            # <─ style avancé
+          format: markdownv2
           disable_web_page_preview: true
           message: |
-            *🟢 Déploiement AHSAT réussi*
+            🟢 *Déploiement AHSAT réussi*
             *SHA* : `${{ github.sha }}`
             *Auteur* : `${{ github.actor }}`
-            *Durée* : `${{ job.duration }}`  
-            [Voir les logs ↗︎](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+            [Voir logs ↗︎](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
 
-      # ----------------------  ❌  ÉCHEC  -----------------------
-      - name: Telegram – failure
+      # ❌ Échec
+      - name: Telegram failure
         if: failure()
         uses: appleboy/telegram-action@v0.4.0
         with:
@@ -49,6 +49,6 @@ jobs:
           format: markdownv2
           disable_web_page_preview: true
           message: |
-            *🔴 Échec du déploiement AHSAT*
+            🔴 *Échec du déploiement AHSAT*
             *SHA* : `${{ github.sha }}`
-            [Logs détaillés ↗︎](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+            [Logs ↗︎](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
