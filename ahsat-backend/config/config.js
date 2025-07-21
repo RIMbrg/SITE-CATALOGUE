@@ -1,9 +1,9 @@
 module.exports = {
   db: {
-    host: 'localhost',
+    host: '185.183.35.80',
     user: 'root',
-    password: '',
-    database: 'ahsat_database'
+    password: 'StrongPass123',
+    database: 'ahsat'
   },
   jwtSecret: 'ahs@t_secret_key'
 };

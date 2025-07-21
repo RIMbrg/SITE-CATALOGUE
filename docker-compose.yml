@@ -9,6 +9,17 @@ services:
     networks:
       - nginx_default      # réseau déjà créé par NPM
 
+  ahsat-backend:
+    container_name: ahsat_backend
+    build:
+      context: ./ahsat-backend
+    ports:
+      - "3001:3001"
+    restart: always
+    networks:
+      - nginx_default
+    # depends_on supprimé car plus de service mysql local
+
 networks:
   nginx_default:
     external: true
