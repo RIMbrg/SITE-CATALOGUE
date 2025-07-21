@@ -35,8 +35,8 @@ jobs:
           disable_web_page_preview: true
           message: |
             <b>🟢 Déploiement AHSAT réussi</b>
-            <b>SHA :</b> <code>${{ github.sha }}</code><br/>
-            <b>Auteur :</b> <code>${{ github.actor }}</code><br/>
+            <b>SHA :</b> <code>${{ github.sha }}</code><br>
+            <b>Auteur :</b> <code>${{ github.actor }}</code><br>
             <a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">Voir logs ↗︎</a>
 
       # ❌ ÉCHEC
@@ -50,7 +50,7 @@ jobs:
           disable_web_page_preview: true
           message: |
             <b>🔴 Échec du déploiement AHSAT</b>
-            <b>SHA :</b> <code>${{ github.sha }}</code><br/>
+            <b>SHA :</b> <code>${{ github.sha }}</code><br>
             <a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">Logs ↗︎</a>
 
             
