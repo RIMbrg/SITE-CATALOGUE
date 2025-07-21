@@ -6,16 +6,39 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import Toast from '../../components/Toast';
+import { useEffect } from 'react';
 
 const productSchema = z.object({
   name: z.string().min(1, 'Le nom est requis'),
   category: z.string().min(1, 'La catégorie est requise'),
   description: z.string().min(1, 'La description est requise'),
   price: z.string().min(1, 'Le prix est requis'),
-  image: z.string().min(1, 'L\'image est requise'),
+  image: z
+    .any()
+    .refine((file) => file?.length > 0, 'L\'image est requise'),
+  manual: z.any().optional(),
+  guide: z.any().optional(),
+  specSheet: z.any().optional(),
 });
 
+
 type ProductFormData = z.infer<typeof productSchema>;
+type Product = {
+  id: number;
+  name: string;
+  category: string;
+  description: string;
+  price: string;
+  image: string;
+  specs?: Record<string, any>;
+  documentation?: string[];
+  featured?: boolean;
+};
+
+type Category = {
+  id: string;
+  name: string;
+};
 
 const AddProductModal: React.FC<{
   categories: { id: string; name: string}[];
@@ -36,6 +59,30 @@ const AddProductModal: React.FC<{
     onAdd(data);
     reset();
   };
+const handleView = (product: Product) => {
+  console.log('Voir produit', product);
+  // Tu peux afficher une modale ici
+};
+
+const handleEdit = (product: Product) => {
+  console.log('Éditer produit', product);
+  // Tu peux ouvrir une modale de modification
+};
+
+const handleDelete = async (productId: number) => {
+  if (confirm("Voulez-vous vraiment supprimer ce produit ?")) {
+    try {
+      const res = await fetch(`http://localhost:3001/api/products/${productId}`, {
+        method: 'DELETE',
+      });
+      if (!res.ok) throw new Error();
+setProducts(products => products.filter((p: Product) => p.id !== productId));
+      setToast({ type: 'success', message: 'Produit supprimé avec succès !' });
+    } catch {
+      setToast({ type: 'error', message: 'Erreur lors de la suppression du produit.' });
+    }
+  }
+};
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
@@ -46,82 +93,140 @@ const AddProductModal: React.FC<{
             <X className="w-6 h-6" />
           </button>
         </div>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-slate-800 mb-2">Nom *</label>
-            <input
-              {...register('name')}
-              className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-slate-900 focus:border-blue-500 focus:outline-none"
-              placeholder="Nom du produit"
-            />
-            {errors.name && <p className="mt-1 text-sm text-red-600">{errors.name.message}</p>}
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-slate-800 mb-2">Catégorie *</label>
-            <select
-              {...register('category')}
-              className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-slate-900 focus:border-blue-500 focus:outline-none"
-            >
-              <option value="">Sélectionner une catégorie</option>
-              {categories.filter(c => c.id !== 'all').map((cat) => (
-                <option key={cat.id} value={cat.id}>{cat.name}</option>
-              ))}
-            </select>
-            {errors.category && <p className="mt-1 text-sm text-red-600">{errors.category.message}</p>}
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-slate-800 mb-2">Description *</label>
-            <textarea
-              {...register('description')}
-              rows={3}
-              className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-slate-900 focus:border-blue-500 focus:outline-none"
-              placeholder="Description du produit"
-            />
-            {errors.description && <p className="mt-1 text-sm text-red-600">{errors.description.message}</p>}
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-slate-800 mb-2">Prix *</label>
-            <input
-              {...register('price')}
-              className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-slate-900 focus:border-blue-500 focus:outline-none"
-              placeholder="Prix du produit"
-            />
-            {errors.price && <p className="mt-1 text-sm text-red-600">{errors.price.message}</p>}
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-slate-800 mb-2">Image (URL) *</label>
-            <input
-              {...register('image')}
-              className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-slate-900 focus:border-blue-500 focus:outline-none"
-              placeholder="https://..."
-            />
-            {errors.image && <p className="mt-1 text-sm text-red-600">{errors.image.message}</p>}
-          </div>
-          <div className="flex justify-end space-x-3">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 text-slate-800 border border-gray-300 rounded-lg hover:bg-gray-50"
-            >
-              Annuler
-            </button>
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              <CheckCircle className="inline w-4 h-4 mr-2" />
-              {isLoading ? 'Ajout...' : 'Ajouter'}
-            </button>
-          </div>
-        </form>
+     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+  {/* Nom */}
+  <div>
+    <label className="block text-sm font-medium text-slate-800 mb-2">Nom *</label>
+    <input
+      {...register('name')}
+      className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-slate-900 focus:border-blue-500 focus:outline-none"
+      placeholder="Nom du produit"
+    />
+    {errors.name && <p className="mt-1 text-sm text-red-600">{errors.name.message}</p>}
+  </div>
+
+  {/* Catégorie */}
+  <div>
+    <label className="block text-sm font-medium text-slate-800 mb-2">Catégorie *</label>
+    <select
+      {...register('category')}
+      className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-slate-900 focus:border-blue-500 focus:outline-none"
+    >
+      <option value="">Sélectionner une catégorie</option>
+      {categories.filter(c => c.id !== 'all').map((cat) => (
+        <option key={cat.id} value={cat.id}>{cat.name}</option>
+      ))}
+    </select>
+    {errors.category && <p className="mt-1 text-sm text-red-600">{errors.category.message}</p>}
+  </div>
+
+  {/* Description */}
+  <div>
+    <label className="block text-sm font-medium text-slate-800 mb-2">Description *</label>
+    <textarea
+      {...register('description')}
+      rows={3}
+      className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-slate-900 focus:border-blue-500 focus:outline-none"
+      placeholder="Description du produit"
+    />
+    {errors.description && <p className="mt-1 text-sm text-red-600">{errors.description.message}</p>}
+  </div>
+
+  {/* Prix */}
+  <div>
+    <label className="block text-sm font-medium text-slate-800 mb-2">Prix *</label>
+    <input
+      {...register('price')}
+      className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-slate-900 focus:border-blue-500 focus:outline-none"
+      placeholder="Prix du produit"
+    />
+    {errors.price && <p className="mt-1 text-sm text-red-600">{errors.price.message}</p>}
+  </div>
+
+  {/* Image locale */}
+  <div>
+    <label className="block text-sm font-medium text-slate-800 mb-2">Image *</label>
+    <input
+      type="file"
+      accept="image/*"
+      {...register('image')}
+      className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-slate-900"
+    />
+{typeof errors.name?.message === 'string' && (
+  <p className="mt-1 text-sm text-red-600">{errors.name.message}</p>
+)}
+  </div>
+
+  {/* Documentation (Checkboxes) */}
+  {/* Documentation - Manuel d'installation */}
+<div>
+  <label className="block text-sm font-medium text-slate-800 mb-2">
+    Manuel d'installation
+  </label>
+  <input
+    type="file"
+    accept=".pdf,.doc,.docx"
+    {...register('manual')}
+    className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-slate-900"
+  />
+</div>
+
+{/* Documentation - Guide de configuration */}
+<div>
+  <label className="block text-sm font-medium text-slate-800 mb-2">
+    Guide de configuration
+  </label>
+  <input
+    type="file"
+    accept=".pdf,.doc,.docx"
+    {...register('guide')}
+    className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-slate-900"
+  />
+</div>
+
+{/* Documentation - Fiche technique */}
+<div>
+  <label className="block text-sm font-medium text-slate-800 mb-2">
+    Fiche technique
+  </label>
+  <input
+    type="file"
+    accept=".pdf,.doc,.docx"
+    {...register('specSheet')}
+    className="block w-full rounded-lg border border-gray-300 py-2 px-3 text-slate-900"
+  />
+</div>
+
+
+  {/* Boutons */}
+  <div className="flex justify-end space-x-3">
+    <button
+      type="button"
+      onClick={onClose}
+      className="px-4 py-2 text-slate-800 border border-gray-300 rounded-lg hover:bg-gray-50"
+    >
+      Annuler
+    </button>
+    <button
+      type="submit"
+      disabled={isLoading}
+      className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
+    >
+      <CheckCircle className="inline w-4 h-4 mr-2" />
+      {isLoading ? 'Ajout...' : 'Ajouter'}
+    </button>
+  </div>
+</form>
+
       </div>
     </div>
   );
 };
 
 export default function ProductsAdmin() {
-  const { products, categories, addProduct } = useAdminDataStore();
+const { addProduct } = useAdminDataStore();
+const [categories, setCategories] = useState<Category[]>([]);
+const [products, setProducts] = useState<Product[]>([]);
   const [showAddModal, setShowAddModal] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
@@ -138,20 +243,25 @@ export default function ProductsAdmin() {
 const handleAddProduct = async (data: ProductFormData) => {
   setIsLoading(true);
   try {
-    const response = await fetch('http://localhost:5000/api/products', {
+    const response = await fetch('http://localhost:3001/api/products', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         ...data,
-        specs: {}, // ou récupérés du formulaire
-        documentation: [], // idem
+        specs: {}, // ou à compléter
+        documentation: [],
         featured: false
       })
     });
 
     if (!response.ok) throw new Error('Échec de l\'enregistrement');
 
-    const result = await response.json();
+    await response.json(); // <- tu peux utiliser `result` si besoin
+
+    // ✅ Recharge les produits après ajout
+    const refreshed = await fetch('http://localhost:3001/api/products').then(res => res.json());
+    setProducts(refreshed);
+
     setShowAddModal(false);
     setToast({ type: 'success', message: 'Produit ajouté avec succès !' });
   } catch (e) {
@@ -160,7 +270,63 @@ const handleAddProduct = async (data: ProductFormData) => {
     setIsLoading(false);
   }
 };
+const handleRefresh = async () => {
+  setIsLoading(true);
+  try {
+    const [productsRes, categoriesRes] = await Promise.all([
+      fetch('http://localhost:3001/api/products'),
+      fetch('http://localhost:3001/api/categories')
+    ]);
 
+    if (!productsRes.ok || !categoriesRes.ok) {
+      throw new Error('Erreur de chargement des données');
+    }
+
+    const productsData = await productsRes.json();
+    const categoriesData = await categoriesRes.json();
+
+    setProducts(productsData);
+    setCategories(categoriesData);
+    setToast({ type: 'success', message: 'Données rafraîchies' });
+  } catch (err) {
+    console.error(err);
+    setToast({ type: 'error', message: 'Erreur lors du rafraîchissement' });
+  } finally {
+    setIsLoading(false);
+  }
+};
+
+
+useEffect(() => {
+  fetch('http://localhost:3001/api/products')
+    .then(res => res.json())
+    .then(data => setProducts(data))
+    .catch(err => {
+      console.error('Erreur chargement produits:', err);
+      setToast({ type: 'error', message: 'Erreur chargement produits' });
+    });
+}, []);
+useEffect(() => {
+  fetch('http://localhost:3001/api/categories')
+    .then(res => res.json())
+    .then(data => setCategories(data))
+    .catch(err => {
+      console.error('Erreur chargement catégories:', err);
+      setToast({ type: 'error', message: 'Erreur chargement catégories' });
+    });
+}, []);
+
+  function handleView(product: Product): void {
+    throw new Error('Function not implemented.');
+  }
+
+  function handleEdit(product: Product): void {
+    throw new Error('Function not implemented.');
+  }
+
+  function handleDelete(id: number): void {
+    throw new Error('Function not implemented.');
+  }
 
   return (
     <div className="min-h-screen bg-slate-800 text-white">
@@ -211,13 +377,15 @@ const handleAddProduct = async (data: ProductFormData) => {
                   ))}
                 </select>
               </div>
-              <button
-                // onClick={() => ...}
-                className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 flex items-center"
-              >
-                <RefreshCw className="w-4 h-4 mr-2" />
-                Réinitialiser
-              </button>
+          <button
+  onClick={handleRefresh}
+  disabled={isLoading}
+  className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
+>
+  <RefreshCw className="w-4 h-4 mr-2" />
+  {isLoading ? 'Chargement...' : 'Réinitialiser'}
+</button>
+
             </div>
           </div>
           {/* Statistiques */}
@@ -278,11 +446,27 @@ const handleAddProduct = async (data: ProductFormData) => {
                       <td className="py-3 px-6 text-left">
                         <span className="bg-green-200 text-green-600 py-1 px-3 rounded-full text-xs">Disponible</span>
                       </td>
-                      <td className="py-3 px-6 text-center flex gap-2 justify-center items-center">
-                        <button className="text-blue-600 hover:text-blue-800 transition-colors px-2 py-1 rounded hover:bg-blue-50">Voir</button>
-                        <button className="text-green-600 hover:text-green-800 transition-colors px-2 py-1 rounded hover:bg-green-50">Éditer</button>
-                        <button className="text-red-600 hover:text-red-800 transition-colors px-2 py-1 rounded hover:bg-red-50">Supprimer</button>
-                      </td>
+                     <td className="py-3 px-6 text-center flex gap-2 justify-center items-center">
+  <button
+    onClick={() => handleView(product)}
+    className="text-blue-600 hover:text-blue-800 transition-colors px-2 py-1 rounded hover:bg-blue-50"
+  >
+    Voir
+  </button>
+  <button
+    onClick={() => handleEdit(product)}
+    className="text-green-600 hover:text-green-800 transition-colors px-2 py-1 rounded hover:bg-green-50"
+  >
+    Éditer
+  </button>
+  <button
+    onClick={() => handleDelete(product.id)}
+    className="text-red-600 hover:text-red-800 transition-colors px-2 py-1 rounded hover:bg-red-50"
+  >
+    Supprimer
+  </button>
+</td>
+
                     </tr>
                   ))}
                 </tbody>
@@ -311,3 +495,11 @@ const handleAddProduct = async (data: ProductFormData) => {
     </div>
   );
 }
+function setProducts(arg0: (products: any) => any) {
+  throw new Error('Function not implemented.');
+}
+
+function setToast(arg0: { type: string; message: string; }) {
+  throw new Error('Function not implemented.');
+}
+

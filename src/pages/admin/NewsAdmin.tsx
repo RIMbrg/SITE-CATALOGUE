@@ -16,6 +16,7 @@ const newsSchema = z.object({
   category: z.enum(['lancement', 'evenement', 'partenariat']),
   tags: z.string().optional(),
 });
+const [isLoading, setIsLoading] = useState(false);
 
 type NewsFormData = z.infer<typeof newsSchema>;
 

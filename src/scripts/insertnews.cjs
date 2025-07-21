@@ -23,22 +23,34 @@ const news = [
   }
 ];
 
-async function insertNews() {
-  console.log("✅ Connexion à MySQL");
-
-  await db.query("DELETE FROM news_articles");
+// ⚙️ Fonction avec callbacks, comme insertProducts
+db.query("DELETE FROM news_articles", err => {
+  if (err) {
+    console.error("❌ Erreur suppression :", err.message);
+    db.end();
+    return;
+  }
 
   console.log("🧹 Table news_articles vidée.");
 
-  for (const article of news) {
-    await db.query("INSERT INTO news_articles SET ?", {
+  news.forEach(article => {
+    const data = {
       ...article,
       tags: JSON.stringify(article.tags)
+    };
+
+    db.query("INSERT INTO news_articles SET ?", data, (err) => {
+      if (err) {
+        console.error("❌ Erreur insertion :", article.title, err.message);
+      } else {
+        console.log("📰 News insérée :", article.title);
+      }
     });
-    console.log(`📰 News insérée : ${article.title}`);
-  }
+  });
 
-  db.end();
-}
-
-insertNews();
+  // ⏳ Petite temporisation avant fermeture (laisse le temps aux inserts)
+  setTimeout(() => {
+    db.end();
+    console.log("🔌 Connexion MySQL fermée.");
+  }, 1000);
+});

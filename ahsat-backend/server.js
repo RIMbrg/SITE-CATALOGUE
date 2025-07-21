@@ -12,6 +12,7 @@ app.use(bodyParser.json());
 app.use('/api/products', require('./routes/products'));
 app.use('/api/news', require('./routes/news'));
 app.use('/api/auth', require('./routes/auth'));
+app.use('/api/categories',  require('./routes/categories'));
 
 app.listen(PORT, () => {
   console.log(`🚀 Serveur backend lancé sur http://localhost:${PORT}`);
