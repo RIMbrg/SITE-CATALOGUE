@@ -20,6 +20,12 @@ jobs:
           script: |
             set -e
             cd /opt/PROJETS/AHSAT
+
+            echo "🔄  Hard reset sur origin/main"
+            git fetch --prune --quiet
+            git reset --hard origin/main        # ← écrase tout et passe au dernier commit
+            git clean -fdx                      # ← supprime fichiers non suivis éventuels
+
             echo "⏩ Deploy commit $(git rev-parse --short HEAD)"
             docker compose build --no-cache --pull
             docker compose up -d --force-recreate
