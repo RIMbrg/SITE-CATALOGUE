@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Calendar, User, Tag, ArrowRight, Search, Filter } from 'lucide-react';
+import newsJpg from '../assets/news.jpg';
 
 interface NewsArticle {
   id: string;
@@ -78,7 +79,7 @@ const News: React.FC = () => {
     {/* === En-tête Hero === */}
     <div
       className="relative h-72 bg-cover bg-center rounded-xl shadow-md mb-12 overflow-hidden"
-      style={{ backgroundImage: `url('src/images/news.jpg')` }}
+      style={{ backgroundImage: `url(${newsJpg})` }}
     >
       <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-black/30" />
       <div className="relative z-10 flex flex-col items-center justify-center h-full text-white text-center px-4">

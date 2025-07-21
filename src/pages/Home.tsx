@@ -2,16 +2,15 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Shield, Home as HomeIcon, Lightbulb, ArrowRight, Users, Award, Globe, Satellite, Network, Zap } from 'lucide-react';
 import { products } from '../data/products';
+import img1 from '../assets/1.png';
+import img2 from '../assets/2.jpg';
+import img3 from '../assets/3.png';
+import imgsh from '../assets/sh.jpg';
 
 const Home: React.FC = () => {
   const [isLoaded, setIsLoaded] = useState(false);
   const featuredProducts = products.filter(product => product.featured);
-const heroImages = [
-  'src/images/1.png',
-  'src/images/2.jpg',
-  'src/images/3.png',
-  'src/images/sh.jpg',
-];
+const heroImages = [img1, img2, img3, imgsh];
 const [currentImage, setCurrentImage] = useState(0);
 
 useEffect(() => {
@@ -123,7 +122,7 @@ useEffect(() => {
       <Link
         to="/products"
         className="relative h-64 bg-cover bg-center group rounded-xl overflow-hidden shadow-lg"
-        style={{ backgroundImage: `url('src/images/t.webp')` }}
+        style={{ backgroundImage: `url('src/assets/t.webp')` }}
       >
         <div className="absolute inset-0 bg-blue-800/60 group-hover:bg-blue-800/80 transition duration-500" />
         <div className="relative h-full flex items-center justify-center">
@@ -137,7 +136,7 @@ useEffect(() => {
       <Link
         to="/products"
         className="relative h-64 bg-cover bg-center group rounded-xl overflow-hidden shadow-lg"
-        style={{ backgroundImage: `url('src/images/4.jpg')` }}
+        style={{ backgroundImage: `url('src/assets/4.jpg')` }}
       >
         <div className="absolute inset-0 bg-green-600/60 group-hover:bg-green-600/80 transition duration-500" />
         <div className="relative h-full flex items-center justify-center">
@@ -151,7 +150,7 @@ useEffect(() => {
       <Link
         to="/products"
         className="relative h-64 bg-cover bg-center group rounded-xl overflow-hidden shadow-lg"
-        style={{ backgroundImage: `url('src/images/(.jpg')` }}
+        style={{ backgroundImage: `url('src/assets/(.jpg')` }}
       >
         <div className="absolute inset-0 bg-orange-600/60 group-hover:bg-orange-600/80 transition duration-500" />
         <div className="relative h-full flex items-center justify-center">
@@ -165,7 +164,7 @@ useEffect(() => {
       <Link
         to="/products"
         className="relative h-64 bg-cover bg-center group rounded-xl overflow-hidden shadow-lg"
-        style={{ backgroundImage: `url('src/images/5.jpg')` }}
+        style={{ backgroundImage: `url('src/assets/5.jpg')` }}
       >
         <div className="absolute inset-0 bg-purple-700/60 group-hover:bg-purple-700/80 transition duration-500" />
         <div className="relative h-full flex items-center justify-center">

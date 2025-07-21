@@ -2,7 +2,7 @@ name: Deploy-AHSAT
 
 on:
   push:
-    branches: [ main ]     # déclenchement à chaque push sur main
+    branches: [ main ]
 
 jobs:
   prod:
@@ -11,6 +11,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Deploy over SSH
+        id: deploy
         uses: appleboy/ssh-action@v1
         with:
           host:     ${{ secrets.SSH_HOST }}
@@ -19,5 +20,41 @@ jobs:
           script: |
             set -e
             cd /opt/PROJETS/AHSAT
-            git pull origin main
-            docker compose up -d --build
+
+            echo "🔄  Hard reset sur origin/main"
+            git fetch --prune --quiet
+            git reset --hard origin/main        # ← écrase tout et passe au dernier commit
+            git clean -fdx                      # ← supprime fichiers non suivis éventuels
+
+            echo "⏩ Deploy commit $(git rev-parse --short HEAD)"
+            docker compose build --no-cache --pull
+            docker compose up -d --force-recreate
+
+      - name: Telegram success
+        if: success()
+        uses: appleboy/telegram-action@v0.1.0
+        with:
+          to: ${{ secrets.TG_CHAT_ID }}
+          token: ${{ secrets.TG_TOKEN }}
+          format: html
+          disable_web_page_preview: true
+          message: |
+            <b>🟢 Déploiement AHSAT réussi</b>
+            <b>SHA :</b> <code>${{ github.sha }}</code>
+            <b>Auteur :</b> <code>${{ github.actor }}</code>
+            <a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">Voir logs ↗︎</a>
+      - name: Telegram failure
+        if: failure()
+        uses: appleboy/telegram-action@v0.1.0
+        with:
+          to: ${{ secrets.TG_CHAT_ID }}
+          token: ${{ secrets.TG_TOKEN }}
+          format: html
+          disable_web_page_preview: true
+          message: |
+            <b>🔴 Échec du déploiement AHSAT</b>
+            <b>SHA :</b> <code>${{ github.sha }}</code>
+            <a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">Logs ↗︎</a>
+    
+
+            

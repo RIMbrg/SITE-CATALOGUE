@@ -1,6 +1,9 @@
 import React from 'react';
 import { Award, Target, Heart, Lightbulb } from 'lucide-react';
 import { motion } from 'framer-motion';
+import tWebp from '../assets/t.webp';
+import mAvif from '../assets/m.avif';
+import vJpg from '../assets/v.jpg';
 
 const About: React.FC = () => {
   return (
@@ -9,7 +12,7 @@ const About: React.FC = () => {
       {/* Hero avec image de fond */}
       <section
         className="relative bg-cover bg-center h-[60vh] flex items-center justify-center"
-        style={{ backgroundImage: `url('src/images/t.webp')` }} 
+        style={{ backgroundImage: `url(${tWebp})` }} 
       >
         <div className="absolute inset-0 bg-black bg-opacity-60"></div>
         <div className="relative z-10 text-center text-white px-4">
@@ -62,7 +65,7 @@ const About: React.FC = () => {
       className="w-full h-full"
     >
       <img
-        src="src/images/m.avif"
+        src={mAvif}
         alt="Illustration Mission"
         className="rounded-xl shadow-lg w-full object-cover"
       />
@@ -83,7 +86,7 @@ const About: React.FC = () => {
       className="w-full h-full order-2 lg:order-1"
     >
       <img
-        src="src/images/v.jpg"
+        src={vJpg}
         alt="Illustration Vision"
         className="rounded-xl shadow-lg w-full object-cover"
       />

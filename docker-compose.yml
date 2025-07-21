@@ -1,0 +1,14 @@
+version: "3.9"
+services:
+  ahsat-app:
+    container_name: ahsat_site
+    build: .
+    ports:
+      - "8090:8090"        # host:container
+    restart: always
+    networks:
+      - nginx_default      # réseau déjà créé par NPM
+
+networks:
+  nginx_default:
+    external: true

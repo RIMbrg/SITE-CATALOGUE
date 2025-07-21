@@ -1,5 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Search, Eye, Download, Shield, Home, Zap, Network } from 'lucide-react';
+import img1 from '../assets/1.png';
+import img2 from '../assets/2.jpg';
+import img4 from '../assets/4.jpg';
+import img5 from '../assets/5.jpg';
+import imgOIP from '../assets/OIP.jpg';
 
 interface Product {
   id: string;
@@ -23,11 +28,11 @@ const categories = [
 ];
 
 const categoryImages: Record<string, string> = {
-  security: 'src/images/1.png',
-  homeAutomation: 'src/images/2.jpg',
-  electricity: 'src/images/4.jpg',
-  network: 'src/images/5.jpg',
-  all: 'src/images/OIP.jpg',
+  security: img1,
+  homeAutomation: img2,
+  electricity: img4,
+  network: img5,
+  all: imgOIP,
 };
 
 const Products: React.FC = () => {

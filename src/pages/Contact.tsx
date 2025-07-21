@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Send } from 'lucide-react';
+import iiiJpg from '../assets/iii.jpg';
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -30,7 +31,7 @@ const Contact: React.FC = () => {
     <div className="min-h-screen bg-gradient-to-b from-slate-100 to-white pb-16">
       {/* Hero Section */}
       <div className="relative h-72 bg-cover bg-center rounded-xl shadow-md mb-12 overflow-hidden"
-        style={{ backgroundImage: `url('src/images/iii.jpg')` }}>
+        style={{ backgroundImage: `url(${iiiJpg})` }}>
         <div className="text-center pt-16">
           <h1 className="text-4xl font-extrabold text-gray-900 mb-2 tracking-tight">Contactez-nous</h1>
           <p className="text-gray-600 max-w-2xl mx-auto text-lg">
