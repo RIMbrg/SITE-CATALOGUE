@@ -316,17 +316,38 @@ useEffect(() => {
     });
 }, []);
 
-  function handleView(product: Product): void {
-    throw new Error('Function not implemented.');
-  }
+ const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+const [showViewModal, setShowViewModal] = useState(false);
+const [showEditModal, setShowEditModal] = useState(false); // à créer si nécessaire
 
-  function handleEdit(product: Product): void {
-    throw new Error('Function not implemented.');
-  }
+function handleView(product: Product): void {
+  setSelectedProduct(product);
+  setShowViewModal(true); 
+}
 
-  function handleDelete(id: number): void {
-    throw new Error('Function not implemented.');
+function handleEdit(product: Product): void {
+  setSelectedProduct(product);
+  setShowEditModal(true); 
+}
+
+async function handleDelete(id: number): Promise<void> {
+  const confirmDelete = window.confirm("Voulez-vous vraiment supprimer ce produit ?");
+  if (!confirmDelete) return;
+
+  try {
+    const res = await fetch(`http://localhost:3001/api/products/${id}`, {
+      method: 'DELETE',
+    });
+
+    if (!res.ok) throw new Error("Erreur lors de la suppression");
+
+    setProducts(products => products.filter(p => p.id !== id));
+    setToast({ type: 'success', message: 'Produit supprimé avec succès.' });
+  } catch (err) {
+    console.error('Erreur suppression produit :', err);
+    setToast({ type: 'error', message: 'Erreur lors de la suppression du produit.' });
   }
+}
 
   return (
     <div className="min-h-screen bg-slate-800 text-white">

@@ -16,7 +16,6 @@ const newsSchema = z.object({
   category: z.enum(['lancement', 'evenement', 'partenariat']),
   tags: z.string().optional(),
 });
-const [isLoading, setIsLoading] = useState(false);
 
 type NewsFormData = z.infer<typeof newsSchema>;
 
@@ -153,6 +152,7 @@ const EditNewsModal: React.FC<{ article: any; onSave: (data: any) => void; onClo
     };
     onSave(updatedArticle);
   };
+const [isLoading, setIsLoading] = useState(false);
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
