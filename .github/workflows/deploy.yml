@@ -27,7 +27,7 @@ jobs:
       # ✅ SUCCÈS
       - name: Telegram success
         if: success()
-        uses: appleboy/telegram-action@v0.4.0
+        uses: appleboy/telegram-action@v0.1.0
         with:
           to: ${{ secrets.TG_CHAT_ID }}
           token: ${{ secrets.TG_TOKEN }}
@@ -42,7 +42,7 @@ jobs:
       # ❌ ÉCHEC
       - name: Telegram failure
         if: failure()
-        uses: appleboy/telegram-action@v0.4.0
+        uses: appleboy/telegram-action@v0.1.0
         with:
           to: ${{ secrets.TG_CHAT_ID }}
           token: ${{ secrets.TG_TOKEN }}
