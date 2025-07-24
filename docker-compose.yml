@@ -1,15 +1,16 @@
 version: "3.9"
 
 services:
+# ──────────────────────────────────────────────────────────────
   ahsat-app:
     container_name: ahsat_site
     build: .
     ports:
-      - "8090:8090"          # host:container
+      - "8090:8090"
     restart: always
     networks:
-      - nginx_default        # réseau déjà créé par NPM
-
+      - nginx_default           # reverse-proxy / front
+# ──────────────────────────────────────────────────────────────
   ahsat-backend:
     container_name: ahsat_backend
     build: ./ahsat-backend
@@ -17,15 +18,15 @@ services:
       - "3001:3001"
     restart: always
     env_file:
-      - ./ahsat-backend/.env        # ← monte le .env
+      - ./ahsat-backend/.env    # DB_HOST=mysql-central, DB_PORT=3306 …
     networks:
       - nginx_default
-      - mysql-central        # réseau créé par mysql-central
-    depends_on:
-      - mysql-central
-      
+      - mysql_network           # même réseau que mysql-central
+    # pas de depends_on : mysql-central vit dans un autre stack
+# ──────────────────────────────────────────────────────────────
+
 networks:
-  nginx_default:
+  nginx_default:                # déjà créé par ton reverse-proxy Nginx
     external: true
-  mysql-central:
-    external: true                 # réseau déjà créé par mysql-central
+  mysql_network:                # réseau déclaré dans /opt/infrastructure/mysql-central
+    external: true
