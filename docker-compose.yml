@@ -18,8 +18,6 @@ services:
     restart: always
     env_file:
       - ./ahsat-backend/.env        # ← monte le .env
-    depends_on:
-      - mysql-central
     networks:
       - nginx_default
       - mysql_network        # réseau créé par mysql-central
