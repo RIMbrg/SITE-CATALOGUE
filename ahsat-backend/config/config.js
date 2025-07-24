@@ -1,9 +1,10 @@
-module.exports = {
+export default {
   db: {
-    host: '185.183.35.80',
-    user: 'root',
-    password: 'StrongPass123',
-    database: 'ahsat'
+    host:     process.env.DB_HOST,
+    port:     process.env.DB_PORT,
+    user:     process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME
   },
-  jwtSecret: 'ahs@t_secret_key'
+  jwtSecret: process.env.JWT_SECRET || 'ahs@t_secret_key'
 };
