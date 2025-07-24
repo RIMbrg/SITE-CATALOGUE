@@ -8,35 +8,35 @@ const mysql       = require('mysql2/promise');
 const app  = express();
 const PORT = process.env.PORT || 3001;
 
-/* ---------- test DB au boot ---------- */
-(async () => {
-  try {
-    const conn = await mysql.createConnection({
-      host: dbConf.db.host,
-      port: dbConf.db.port,
-      user: dbConf.db.user,
-      password: dbConf.db.password,
-      database: dbConf.db.database
-    });
-    console.log('🟢 MySQL connecté');
-    await conn.end();
-  } catch (e) {
-    console.error('🔴 MySQL KO →', e.message);
+// Attendre que MySQL soit prêt avant de démarrer Express
+(async function waitForMySQL() {
+  let retries = 10;
+  while (retries) {
+    try {
+      const conn = await mysql.createConnection(dbConf.db);
+      await conn.end();
+      console.log('✅ MySQL OK');
+      break;
+    } catch (e) {
+      console.log('⏳ MySQL pas prêt, retry…');
+      retries -= 1;
+      await new Promise(r => setTimeout(r, 3000));
+    }
   }
+
+  app.use(cors());
+  app.use(bodyParser.json());
+
+  /* routes */
+  app.use('/api/products',    require('./routes/products'));
+  app.use('/api/news',        require('./routes/news'));
+  app.use('/api/auth',        require('./routes/auth'));
+  app.use('/api/categories',  require('./routes/categories'));
+
+  /* health-check */
+  app.get('/health', (_, res) => res.sendStatus(200));
+
+  app.listen(PORT, () =>
+    console.log(`🚀 Backend lancé sur http://localhost:${PORT}`)
+  );
 })();
-
-app.use(cors());
-app.use(bodyParser.json());
-
-/* routes */
-app.use('/api/products',    require('./routes/products'));
-app.use('/api/news',        require('./routes/news'));
-app.use('/api/auth',        require('./routes/auth'));
-app.use('/api/categories',  require('./routes/categories'));
-
-/* health-check */
-app.get('/health', (_, res) => res.sendStatus(200));
-
-app.listen(PORT, () =>
-  console.log(`🚀 Backend lancé sur http://localhost:${PORT}`)
-);
