@@ -5,7 +5,13 @@ const db = require('../models/database');
 // GET tous les produits
 router.get('/', (req, res) => {
   db.query('SELECT * FROM products', (err, results) => {
-    if (err) return res.status(500).json({ error: 'Erreur DB' });
+    if (err) {
+      console.error('Erreur DB /api/products :', err);
+      return res.status(500).json([]); // Toujours renvoyer un tableau
+    }
+    if (!Array.isArray(results)) {
+      return res.json([]);
+    }
     res.json(results);
   });
 });
