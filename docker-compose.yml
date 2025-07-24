@@ -4,20 +4,25 @@ services:
   ahsat-app:
     container_name: ahsat_site
     build: .
-    ports: ["8090:8090"]
+    ports:
+      - "8090:8090"          # host:container
     restart: always
-    networks: [ nginx_default ]
+    networks:
+      - nginx_default        # réseau déjà créé par NPM
 
   ahsat-backend:
     container_name: ahsat_backend
     build: ./ahsat-backend
-    ports: ["3001:3001"]
+    ports:
+      - "3001:3001"
     restart: always
     env_file:
       - ./ahsat-backend/.env        # ← monte le .env
-    depends_on:                     # attend MySQL central
+    depends_on:
       - mysql-central
-    networks: [ nginx_default , mysql_network ]
+    networks:
+      - nginx_default
+      - mysql_network        # réseau créé par mysql-central
 
 networks:
   nginx_default:
