@@ -32,9 +32,9 @@ export default function Dashboard() {
     setIsLoading(true);
     try {
       const [productsRes, newsRes, categoriesRes] = await Promise.all([
-        fetch('http://localhost:3001/api/products'),
-        fetch('http://localhost:3001/api/news'),
-        fetch('http://localhost:3001/api/categories'),
+        fetch('http://185.183.35.80:3001/api/products'),
+        fetch('http://185.183.35.80:3001/api/news'),
+        fetch('http://185.183.35.80:3001/api/categories'),
       ]);
       const [productsData, newsData, categoriesData] = await Promise.all([
         productsRes.json(),

@@ -2,7 +2,7 @@ const ADMIN_KEY = 'ahsat_admin_token';
 
 export async function loginAdmin(login: string, password: string): Promise<boolean> {
   try {
-    const res = await fetch('http://localhost:3001/api/auth/login', {
+    const res = await fetch('http://185.183.35.80:3001/api/auth/login', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'

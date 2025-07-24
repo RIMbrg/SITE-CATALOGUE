@@ -72,7 +72,7 @@ const handleEdit = (product: Product) => {
 const handleDelete = async (productId: number) => {
   if (confirm("Voulez-vous vraiment supprimer ce produit ?")) {
     try {
-      const res = await fetch(`http://localhost:3001/api/products/${productId}`, {
+      const res = await fetch(`http://185.183.35.80:3001/api/products/${productId}`, {
         method: 'DELETE',
       });
       if (!res.ok) throw new Error();
@@ -243,7 +243,7 @@ const [products, setProducts] = useState<Product[]>([]);
 const handleAddProduct = async (data: ProductFormData) => {
   setIsLoading(true);
   try {
-    const response = await fetch('http://localhost:3001/api/products', {
+    const response = await fetch('http://185.183.35.80:3001/api/products', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -259,7 +259,7 @@ const handleAddProduct = async (data: ProductFormData) => {
     await response.json(); // <- tu peux utiliser `result` si besoin
 
     // ✅ Recharge les produits après ajout
-    const refreshed = await fetch('http://localhost:3001/api/products').then(res => res.json());
+    const refreshed = await fetch('http://185.183.35.80:3001/api/products').then(res => res.json());
     setProducts(refreshed);
 
     setShowAddModal(false);
@@ -274,8 +274,8 @@ const handleRefresh = async () => {
   setIsLoading(true);
   try {
     const [productsRes, categoriesRes] = await Promise.all([
-      fetch('http://localhost:3001/api/products'),
-      fetch('http://localhost:3001/api/categories')
+      fetch('http://185.183.35.80:3001/api/products'),
+      fetch('http://185.183.35.80:3001/api/categories')
     ]);
 
     if (!productsRes.ok || !categoriesRes.ok) {
@@ -298,7 +298,7 @@ const handleRefresh = async () => {
 
 
 useEffect(() => {
-  fetch('http://localhost:3001/api/products')
+  fetch('http://185.183.35.80:3001/api/products')
     .then(res => res.json())
     .then(data => setProducts(data))
     .catch(err => {
@@ -307,7 +307,7 @@ useEffect(() => {
     });
 }, []);
 useEffect(() => {
-  fetch('http://localhost:3001/api/categories')
+  fetch('http://185.183.35.80:3001/api/categories')
     .then(res => res.json())
     .then(data => setCategories(data))
     .catch(err => {
@@ -335,7 +335,7 @@ async function handleDelete(id: number): Promise<void> {
   if (!confirmDelete) return;
 
   try {
-    const res = await fetch(`http://localhost:3001/api/products/${id}`, {
+    const res = await fetch(`http://185.183.35.80:3001/api/products/${id}`, {
       method: 'DELETE',
     });
 
