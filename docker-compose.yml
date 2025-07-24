@@ -20,10 +20,12 @@ services:
       - ./ahsat-backend/.env        # ← monte le .env
     networks:
       - nginx_default
-      - mysql_network        # réseau créé par mysql-central
-
+      - mysql-central        # réseau créé par mysql-central
+    depends_on:
+      - mysql-central
+      
 networks:
   nginx_default:
     external: true
-  mysql_network:
+  mysql-central:
     external: true                 # réseau déjà créé par mysql-central
