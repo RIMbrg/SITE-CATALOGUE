@@ -4,7 +4,7 @@ WORKDIR /app
 
 # dépendances
 COPY package*.json ./
-RUN npm ci --omit=dev               # install prod only
+RUN npm ci          # <-- plus de --omit=dev
 
 # source
 COPY . .
