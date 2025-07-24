@@ -30,7 +30,7 @@ const News: React.FC = () => {
 
   // 🔁 Chargement des actualités depuis le backend
   useEffect(() => {
-    fetch('http://localhost:3001/api/news')
+    fetch('http://185.183.35.80:3001/api/news')
       .then(res => res.json())
       .then(data => setArticles(data))
       .catch(err => console.error('Erreur chargement actualités:', err));

@@ -43,7 +43,7 @@ const Products: React.FC = () => {
   const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch('http://localhost:3001/api/products')
+    fetch('http://185.183.35.80:3001/api/products')
       .then(res => res.json())
       .then(data => {
         const parsed = data.map((p: any) => ({
