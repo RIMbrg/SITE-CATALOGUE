@@ -5,6 +5,33 @@ import img2 from '../assets/2.jpg';
 import img4 from '../assets/4.jpg';
 import img5 from '../assets/5.jpg';
 import imgOIP from '../assets/OIP.jpg';
+import { motion } from 'framer-motion';
+import { useRef } from 'react';
+
+// Hook tilt 3D
+function useTilt() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const handleMouseMove = (e: MouseEvent) => {
+      const { left, top, width, height } = el.getBoundingClientRect();
+      const x = (e.clientX - left) / width;
+      const y = (e.clientY - top) / height;
+      el.style.transform = `rotateY(${(x - 0.5) * 20}deg) rotateX(${(0.5 - y) * 20}deg) scale(1.04)`;
+    };
+    const handleMouseLeave = () => {
+      el.style.transform = "";
+    };
+    el.addEventListener("mousemove", handleMouseMove);
+    el.addEventListener("mouseleave", handleMouseLeave);
+    return () => {
+      el.removeEventListener("mousemove", handleMouseMove);
+      el.removeEventListener("mouseleave", handleMouseLeave);
+    };
+  }, []);
+  return ref;
+}
 
 interface Product {
   id: string;
@@ -102,12 +129,25 @@ const Products: React.FC = () => {
       >
         <div className="absolute inset-0 bg-black/50" />
         <div className="relative z-10 flex flex-col items-center justify-center h-full text-white text-center px-4">
-          <h1 className="text-4xl md:text-5xl font-bold">
+          <motion.h1
+            initial={{ opacity: 0, scale: 0.8, y: 30 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="text-4xl md:text-5xl font-bold"
+          >
             {currentCategory?.name || 'Nos Produits'}
-          </h1>
-          <div className="mt-4 flex flex-wrap justify-center gap-6 text-sm font-semibold tracking-wide uppercase">
-            {categories.map(cat => (
-              <button
+          </motion.h1>
+          <motion.div
+            className="mt-4 flex flex-wrap justify-center gap-6 text-sm font-semibold tracking-wide uppercase"
+            initial="hidden"
+            animate="show"
+            variants={{
+              hidden: {},
+              show: { transition: { staggerChildren: 0.1 } }
+            }}
+          >
+            {categories.map((cat, i) => (
+              <motion.button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`flex items-center gap-2 transition-colors ${
@@ -115,11 +155,15 @@ const Products: React.FC = () => {
                     ? 'text-orange-400 border-b-2 border-orange-400'
                     : 'text-white hover:text-cyan-400'
                 }`}
+                variants={{
+                  hidden: { opacity: 0, y: 20 },
+                  show: { opacity: 1, y: 0, transition: { duration: 0.4, delay: i * 0.05 } }
+                }}
               >
                 {cat.name}
-              </button>
+              </motion.button>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
 
@@ -165,36 +209,90 @@ const Products: React.FC = () => {
               </div>
             </div>
 
-            {/* Grille des produits */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-              {filteredProducts.map((product) => (
-                <div key={product.id} className="bg-white rounded-lg shadow-sm hover:shadow-lg transition-shadow overflow-hidden">
-                  <img src={product.image} alt={product.name} className="w-full h-48 object-cover" />
-                  <div className="p-6">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-medium text-gray-500">
-                        {categories.find(c => c.id === product.category)?.name}
-                      </span>
-                    </div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      {product.name}
-                    </h3>
-                    <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-                      {product.description}
-                    </p>
-                    <div className="flex space-x-2">
-                      <button
-                        onClick={() => setSelectedProduct(product.id)}
-                        className="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors flex items-center justify-center space-x-2"
+            {/* Grille des produits animée */}
+            <motion.div
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8"
+              initial="hidden"
+              animate="show"
+              variants={{
+                hidden: {},
+                show: { transition: { staggerChildren: 0.12 } }
+              }}
+            >
+              {filteredProducts.map((product, idx) => {
+                const tiltRef = useTilt();
+                return (
+                  <motion.div
+                    key={product.id}
+                    ref={tiltRef}
+                    variants={{
+                      hidden: { opacity: 0, y: 40 },
+                      show: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+                    }}
+                    className="bg-white rounded-lg shadow-sm hover:shadow-lg transition-shadow overflow-hidden"
+                    whileHover={{
+                      boxShadow: "0 0 32px #2563eb, 0 0 8px #38bdf8",
+                      scale: 1.03
+                    }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
+                    {/* Reveal mask sur l'image */}
+                    <motion.div
+                      initial={{ clipPath: "inset(0 100% 0 0)" }}
+                      whileInView={{ clipPath: "inset(0 0% 0 0)" }}
+                      transition={{ duration: 1, ease: "easeInOut" }}
+                      viewport={{ once: true }}
+                    >
+                      <img src={product.image} alt={product.name} className="w-full h-48 object-cover" />
+                    </motion.div>
+                    <div className="p-6">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-xs font-medium text-gray-500">
+                          {categories.find(c => c.id === product.category)?.name}
+                        </span>
+                      </div>
+                      <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                        {product.name}
+                      </h3>
+                      {/* Reveal mask sur la description */}
+                      <motion.p
+                        className="text-gray-600 text-sm mb-4 line-clamp-2"
+                        initial={{ clipPath: "inset(0 100% 0 0)" }}
+                        whileInView={{ clipPath: "inset(0 0% 0 0)" }}
+                        transition={{ duration: 1, ease: "easeInOut", delay: 0.2 }}
+                        viewport={{ once: true }}
                       >
-                        <Eye className="w-4 h-4" />
-                        <span>Détails</span>
-                      </button>
+                        {product.description}
+                      </motion.p>
+                      <div className="flex space-x-2">
+                        <motion.button
+                          onClick={() => setSelectedProduct(product.id)}
+                          className="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors flex items-center justify-center space-x-2 ripple"
+                          whileHover={{ scale: 1.08 }}
+                          whileTap={{ scale: 0.97 }}
+                          animate={{
+                            boxShadow: [
+                              "0 0 0px #2563eb",
+                              "0 0 16px #2563eb",
+                              "0 0 0px #2563eb"
+                            ]
+                          }}
+                          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+                        >
+                          <motion.span
+                            animate={{ y: [0, -5, 0, 5, 0] }}
+                            transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
+                          >
+                            <Eye className="w-4 h-4" />
+                          </motion.span>
+                          <span>Détails</span>
+                        </motion.button>
+                      </div>
                     </div>
-                  </div>
-                </div>
-              ))}
-            </div>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
 
             {/* Aucun résultat */}
             {filteredProducts.length === 0 && (
@@ -207,18 +305,40 @@ const Products: React.FC = () => {
         </div>
       </div>
 
-      {/* Modale de détails produit */}
+      {/* Modale de détails produit animée */}
       {selectedProductData && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95, y: 40 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.95, y: 40 }}
+          transition={{ duration: 0.4 }}
+          className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50"
+        >
           <div className="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
             <div className="p-6">
               <div className="flex justify-between items-start mb-4">
-                <h2 className="text-2xl font-bold text-gray-900">{selectedProductData.name}</h2>
+                {/* Reveal mask sur le titre */}
+                <motion.h2
+                  initial={{ clipPath: "inset(0 100% 0 0)" }}
+                  animate={{ clipPath: "inset(0 0% 0 0)" }}
+                  transition={{ duration: 0.7, ease: "easeInOut" }}
+                  className="text-2xl font-bold text-gray-900"
+                >
+                  {selectedProductData.name}
+                </motion.h2>
                 <button onClick={() => setSelectedProduct(null)} className="text-gray-400 hover:text-gray-600">✕</button>
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div>
-                  <img src={selectedProductData.image} alt={selectedProductData.name} className="w-full h-64 object-cover rounded-lg" />
+                  {/* Zoom sur l'image */}
+                  <motion.img
+                    src={selectedProductData.image}
+                    alt={selectedProductData.name}
+                    className="w-full h-64 object-cover rounded-lg"
+                    initial={{ scale: 0.9, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.5 }}
+                  />
                 </div>
                 <div>
                   <div className="flex items-center space-x-2 mb-4">
@@ -258,7 +378,7 @@ const Products: React.FC = () => {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       )}
     </div>
   );
