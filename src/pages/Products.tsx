@@ -5,33 +5,8 @@ import img2 from '../assets/2.jpg';
 import img4 from '../assets/4.jpg';
 import img5 from '../assets/5.jpg';
 import imgOIP from '../assets/OIP.jpg';
-import { motion } from 'framer-motion';
+import { motion, useAnimation } from 'framer-motion';
 import { useRef } from 'react';
-
-// Hook tilt 3D
-function useTilt() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const handleMouseMove = (e: MouseEvent) => {
-      const { left, top, width, height } = el.getBoundingClientRect();
-      const x = (e.clientX - left) / width;
-      const y = (e.clientY - top) / height;
-      el.style.transform = `rotateY(${(x - 0.5) * 20}deg) rotateX(${(0.5 - y) * 20}deg) scale(1.04)`;
-    };
-    const handleMouseLeave = () => {
-      el.style.transform = "";
-    };
-    el.addEventListener("mousemove", handleMouseMove);
-    el.addEventListener("mouseleave", handleMouseLeave);
-    return () => {
-      el.removeEventListener("mousemove", handleMouseMove);
-      el.removeEventListener("mouseleave", handleMouseLeave);
-    };
-  }, []);
-  return ref;
-}
 
 interface Product {
   id: string;
@@ -62,12 +37,61 @@ const categoryImages: Record<string, string> = {
   all: imgOIP,
 };
 
+// Hook tilt 3D (déjà présent)
+function useTilt() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!element) return;
+      const rect = element.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      element.style.transform = `perspective(1000px) rotateX(${y * -0.05}deg) rotateY(${x * 0.05}deg) scale3d(1.05, 1.05, 1.05)`;
+    };
+
+    const handleMouseLeave = () => {
+      if (!element) return;
+      element.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+    };
+
+    element.addEventListener('mousemove', handleMouseMove);
+    element.addEventListener('mouseleave', handleMouseLeave);
+
+    return () => {
+      element.removeEventListener('mousemove', handleMouseMove);
+      element.removeEventListener('mouseleave', handleMouseLeave);
+    };
+  }, []);
+
+  return ref;
+}
+
+// Hook parallax pour le Hero
+function useParallax(ref: React.RefObject<HTMLDivElement>) {
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!ref.current) return;
+      const y = window.scrollY;
+      ref.current.style.backgroundPosition = `center ${y * 0.2}px`;
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [ref]);
+}
+
 const Products: React.FC = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
+
+  const heroRef = useRef<HTMLDivElement>(null);
+  useParallax(heroRef);
 
   useEffect(() => {
     fetch('http://185.183.35.80:3001/api/products')
@@ -113,17 +137,29 @@ const Products: React.FC = () => {
   const currentCategory = categories.find(c => c.id === selectedCategory);
 
   if (loading) {
+    // Skeleton loading
     return (
       <div className="min-h-screen flex items-center justify-center text-gray-600">
-        Chargement des produits...
+        <div className="w-full max-w-7xl px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="bg-white rounded-lg shadow-sm p-6 animate-pulse">
+              <div className="w-full h-48 bg-gray-200 rounded mb-4" />
+              <div className="h-6 bg-gray-200 rounded w-2/3 mb-2" />
+              <div className="h-4 bg-gray-200 rounded w-1/2 mb-2" />
+              <div className="h-4 bg-gray-200 rounded w-3/4 mb-4" />
+              <div className="h-10 bg-gray-200 rounded w-full" />
+            </div>
+          ))}
+        </div>
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* === Hero dynamique === */}
+      {/* === Hero dynamique avec parallax === */}
       <div
+        ref={heroRef}
         className="relative bg-cover bg-center h-64 mb-8"
         style={{ backgroundImage: `url(${categoryImages[selectedCategory]})` }}
       >
@@ -170,8 +206,14 @@ const Products: React.FC = () => {
       {/* === Contenu principal === */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col lg:flex-row gap-8">
-          {/* Sidebar */}
-          <aside className="w-full lg:w-64 bg-white rounded-lg shadow-sm p-6 h-fit sticky top-24">
+          {/* Sidebar animé */}
+          <motion.aside
+            className="w-full lg:w-64 bg-white rounded-lg shadow-sm p-6 h-fit sticky top-24"
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7 }}
+            viewport={{ once: true }}
+          >
             <h2 className="text-lg font-semibold text-gray-800 mb-4">Catégories</h2>
             <ul className="space-y-2">
               {categories.map(cat => (
@@ -189,7 +231,7 @@ const Products: React.FC = () => {
                 </li>
               ))}
             </ul>
-          </aside>
+          </motion.aside>
 
           {/* Produits */}
           <main className="flex-1">
@@ -220,11 +262,9 @@ const Products: React.FC = () => {
               }}
             >
               {filteredProducts.map((product, idx) => {
-                const tiltRef = useTilt();
                 return (
                   <motion.div
                     key={product.id}
-                    ref={tiltRef}
                     variants={{
                       hidden: { opacity: 0, y: 40 },
                       show: { opacity: 1, y: 0, transition: { duration: 0.5 } }
@@ -232,18 +272,22 @@ const Products: React.FC = () => {
                     className="bg-white rounded-lg shadow-sm hover:shadow-lg transition-shadow overflow-hidden"
                     whileHover={{
                       boxShadow: "0 0 32px #2563eb, 0 0 8px #38bdf8",
-                      scale: 1.03
+                      scale: 1.04,
+                      rotateY: 8,
+                      rotateX: -4
                     }}
                     transition={{ type: "spring", stiffness: 300 }}
                   >
-                    {/* Reveal mask sur l'image */}
+                    {/* Reveal mask sur l'image + zoom au hover */}
                     <motion.div
                       initial={{ clipPath: "inset(0 100% 0 0)" }}
                       whileInView={{ clipPath: "inset(0 0% 0 0)" }}
                       transition={{ duration: 1, ease: "easeInOut" }}
                       viewport={{ once: true }}
+                      whileHover={{ scale: 1.08 }}
+                      className="overflow-hidden"
                     >
-                      <img src={product.image} alt={product.name} className="w-full h-48 object-cover" />
+                      <img src={product.image} alt={product.name} className="w-full h-48 object-cover transition-transform duration-500" />
                     </motion.div>
                     <div className="p-6">
                       <div className="flex items-center justify-between mb-2">
@@ -275,16 +319,12 @@ const Products: React.FC = () => {
                               "0 0 0px #2563eb",
                               "0 0 16px #2563eb",
                               "0 0 0px #2563eb"
-                            ]
+                            ],
+                            scale: [1, 1.05, 1]
                           }}
                           transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
                         >
-                          <motion.span
-                            animate={{ y: [0, -5, 0, 5, 0] }}
-                            transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
-                          >
-                            <Eye className="w-4 h-4" />
-                          </motion.span>
+                          <Eye className="w-4 h-4" />
                           <span>Détails</span>
                         </motion.button>
                       </div>
@@ -305,12 +345,12 @@ const Products: React.FC = () => {
         </div>
       </div>
 
-      {/* Modale de détails produit animée */}
+      {/* Modale de détails produit animée (slide-in) */}
       {selectedProductData && (
         <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 40 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 40 }}
+          initial={{ opacity: 0, x: 100 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: 100 }}
           transition={{ duration: 0.4 }}
           className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50"
         >
