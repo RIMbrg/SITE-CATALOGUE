@@ -45,44 +45,32 @@ const AddProductModal: React.FC<{
   onAdd: (data: ProductFormData) => void;
   onClose: () => void;
   isLoading: boolean;
-}> = ({ categories, onAdd, onClose, isLoading }) => {
+  initialValues?: Partial<Product>;
+}> = ({ categories, onAdd, onClose, isLoading, initialValues }) => {
   const {
     register,
     handleSubmit,
     formState: { errors },
     reset,
+    setValue,
   } = useForm<ProductFormData>({
     resolver: zodResolver(productSchema),
+    defaultValues: initialValues || {},
   });
+
+  // Si initialValues change (édition), on pré-remplit le formulaire
+  React.useEffect(() => {
+    if (initialValues) {
+      Object.entries(initialValues).forEach(([key, value]) => {
+        if (value !== undefined) setValue(key as any, value);
+      });
+    }
+  }, [initialValues, setValue]);
 
   const onSubmit = (data: ProductFormData) => {
     onAdd(data);
     reset();
   };
-const handleView = (product: Product) => {
-  console.log('Voir produit', product);
-  // Tu peux afficher une modale ici
-};
-
-const handleEdit = (product: Product) => {
-  console.log('Éditer produit', product);
-  // Tu peux ouvrir une modale de modification
-};
-
-const handleDelete = async (productId: number) => {
-  if (confirm("Voulez-vous vraiment supprimer ce produit ?")) {
-    try {
-      const res = await fetch(`http://185.183.35.80:3001/api/products/${productId}`, {
-        method: 'DELETE',
-      });
-      if (!res.ok) throw new Error();
-setProducts(products => products.filter((p: Product) => p.id !== productId));
-      setToast({ type: 'success', message: 'Produit supprimé avec succès !' });
-    } catch {
-      setToast({ type: 'error', message: 'Erreur lors de la suppression du produit.' });
-    }
-  }
-};
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
@@ -237,31 +225,37 @@ const [products, setProducts] = useState<Product[]>([]);
     categories: new Set(products.map(p => p.category)).size,
     filtered: products.length,
   };
-  const searchTerm = '';
-  const selectedCategory = 'all';
+  const [viewProduct, setViewProduct] = useState<Product | null>(null);
+const [editProduct, setEditProduct] = useState<Product | null>(null);
+const [searchTerm, setSearchTerm] = useState('');
+const [selectedCategory, setSelectedCategory] = useState('all');
+
+// Filtrage dynamique
+const filteredProducts = products.filter(product => {
+  const matchesSearch =
+    (product.name && product.name.toLowerCase().includes(searchTerm.toLowerCase())) ||
+    (product.description && product.description.toLowerCase().includes(searchTerm.toLowerCase()));
+  const matchesCategory = selectedCategory === 'all' || product.category === selectedCategory;
+  return matchesSearch && matchesCategory;
+});
 
 const handleAddProduct = async (data: ProductFormData) => {
   setIsLoading(true);
   try {
+    const formData = new FormData();
+    formData.append('name', data.name);
+    formData.append('category', data.category);
+    formData.append('description', data.description);
+    formData.append('price', data.price);
+    if (data.image && data.image[0]) formData.append('image', data.image[0]);
     const response = await fetch('http://185.183.35.80:3001/api/products', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        ...data,
-        specs: {}, // ou à compléter
-        documentation: [],
-        featured: false
-      })
+      body: formData,
     });
-
     if (!response.ok) throw new Error('Échec de l\'enregistrement');
-
-    await response.json(); // <- tu peux utiliser `result` si besoin
-
-    // ✅ Recharge les produits après ajout
+    await response.json();
     const refreshed = await fetch('http://185.183.35.80:3001/api/products').then(res => res.json());
     setProducts(refreshed);
-
     setShowAddModal(false);
     setToast({ type: 'success', message: 'Produit ajouté avec succès !' });
   } catch (e) {
@@ -320,34 +314,36 @@ useEffect(() => {
 const [showViewModal, setShowViewModal] = useState(false);
 const [showEditModal, setShowEditModal] = useState(false); // à créer si nécessaire
 
-function handleView(product: Product): void {
-  setSelectedProduct(product);
-  setShowViewModal(true); 
-}
+// Voir
+const handleView = (product: Product) => {
+  setViewProduct(product);
+};
 
-function handleEdit(product: Product): void {
-  setSelectedProduct(product);
-  setShowEditModal(true); 
-}
+// Éditer
+const handleEdit = (product: Product) => {
+  setEditProduct(product);
+};
 
-async function handleDelete(id: number): Promise<void> {
-  const confirmDelete = window.confirm("Voulez-vous vraiment supprimer ce produit ?");
-  if (!confirmDelete) return;
+// Supprimer (déjà ok, mais on ferme la modale si besoin)
+const handleDelete = async (productId: number) => {
+  if (window.confirm('Voulez-vous vraiment supprimer ce produit ?')) {
+    try {
+      const res = await fetch(`http://185.183.35.80:3001/api/products/${productId}`, {
+        method: 'DELETE',
+      });
 
-  try {
-    const res = await fetch(`http://185.183.35.80:3001/api/products/${id}`, {
-      method: 'DELETE',
-    });
+      if (!res.ok) throw new Error("Erreur lors de la suppression");
 
-    if (!res.ok) throw new Error("Erreur lors de la suppression");
-
-    setProducts(products => products.filter(p => p.id !== id));
-    setToast({ type: 'success', message: 'Produit supprimé avec succès.' });
-  } catch (err) {
-    console.error('Erreur suppression produit :', err);
-    setToast({ type: 'error', message: 'Erreur lors de la suppression du produit.' });
+      setProducts(products => products.filter(p => p.id !== productId));
+      setToast({ type: 'success', message: 'Produit supprimé avec succès.' });
+      setViewProduct(null);
+      setEditProduct(null);
+    } catch (err) {
+      console.error('Erreur suppression produit :', err);
+      setToast({ type: 'error', message: 'Erreur lors de la suppression du produit.' });
+    }
   }
-}
+};
 
   return (
     <div className="min-h-screen bg-slate-800 text-white">
@@ -379,22 +375,20 @@ async function handleDelete(id: number): Promise<void> {
                     type="text"
                     placeholder="Rechercher un produit..."
                     value={searchTerm}
-                    // onChange={...}
-                    className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    onChange={e => setSearchTerm(e.target.value)}
+                    className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-black"
                   />
                 </div>
               </div>
               <div className="md:w-48">
                 <select
                   value={selectedCategory}
-                  // onChange={...}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  onChange={e => setSelectedCategory(e.target.value)}
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-black"
                 >
                   <option value="all">Toutes les catégories</option>
                   {categories.map(category => (
-                    <option key={category.id} value={category.id}>
-                      {category.name}
-                    </option>
+                    <option key={category.id} value={category.id} className="text-black">{category.name}</option>
                   ))}
                 </select>
               </div>
@@ -458,7 +452,7 @@ async function handleDelete(id: number): Promise<void> {
                     <th className="py-3 px-6 text-center">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="text-slate-900 text-sm font-light">
+                 <tbody className="text-slate-900 text-sm font-light">
                   {products.map((product, idx) => (
                     <tr key={product.id} className={`border-b border-gray-200 ${idx % 2 === 0 ? 'bg-gray-50' : 'bg-white'} hover:bg-cyan-50 transition-colors`}>
                       <td className="py-3 px-6 text-left whitespace-nowrap">{product.name}</td>
@@ -494,15 +488,18 @@ async function handleDelete(id: number): Promise<void> {
               </table>
             </div>
           </div>
+
+
           {/* Modale d'ajout */}
-          {showAddModal && (
-            <AddProductModal
-              categories={categories}
-              onAdd={handleAddProduct}
-              onClose={() => setShowAddModal(false)}
-              isLoading={isLoading}
-            />
-          )}
+        {showAddModal && (
+  <AddProductModal
+    categories={categories}
+    onAdd={handleAddProduct}
+    onClose={() => setShowAddModal(false)}
+    isLoading={isLoading}
+    initialValues={editProduct || undefined}
+  />
+)}
           {/* Toast */}
           {toast && (
             <Toast 
@@ -513,14 +510,34 @@ async function handleDelete(id: number): Promise<void> {
           )}
         </main>
       </div>
+      {viewProduct && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white p-8 rounded-xl max-w-lg w-full">
+            <h2 className="text-2xl font-bold mb-4 text-gray-900">{viewProduct.name}</h2>
+            {viewProduct.image && <img src={viewProduct.image} alt={viewProduct.name} className="mb-4 w-full h-48 object-cover rounded" />}
+            <p className="mb-2 text-gray-800">Catégorie : {categories.find(c => c.id === viewProduct.category)?.name || viewProduct.category}</p>
+            <p className="mb-2 text-gray-800">Prix : {viewProduct.price}</p>
+            <p className="mb-2 text-gray-800">Description : {viewProduct.description}</p>
+            <div className="flex justify-end gap-2 mt-6">
+              <button onClick={() => setViewProduct(null)} className="px-4 py-2 bg-blue-100 text-blue-700 font-bold rounded hover:bg-blue-200 transition">Fermer</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {editProduct && (
+        <AddProductModal
+          categories={categories}
+          initialValues={editProduct}
+          onAdd={async (data) => {
+            setEditProduct(null);
+            await handleRefresh();
+          }}
+          onClose={() => setEditProduct(null)}
+          isLoading={isLoading}
+        />
+      )}
     </div>
   );
-}
-function setProducts(arg0: (products: any) => any) {
-  throw new Error('Function not implemented.');
-}
-
-function setToast(arg0: { type: string; message: string; }) {
-  throw new Error('Function not implemented.');
 }
 

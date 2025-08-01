@@ -119,6 +119,15 @@ h1, h2, h3, h4, h5, h6 {
     transform: translateY(-20px);
   }
 }
+/* Spécifique à la page Gestion Actualités */
+.news-admin input,
+.news-admin select {
+  color: #000 !important;
+}
+
+.news-admin input::placeholder {
+  color: #555 !important;
+}
 
 /* AHSat Button Styles */
 .btn-ahsat-primary {
