@@ -7,7 +7,7 @@ router.get('/', (req, res) => {
   db.query('SELECT * FROM products', (err, results) => {
     if (err) {
       console.error('Erreur DB /api/products :', err);
-      return res.status(500).json([]); // Toujours renvoyer un tableau
+      return res.status(500).json([]); 
     }
     if (!Array.isArray(results)) {
       return res.json([]);
